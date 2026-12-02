@@ -32,6 +32,11 @@ h1 { font-size: 1.8rem; margin: 0; }
 .liens a.principal { background: #1a5fd0; color: #fff; }
 .liens a.principal:hover { background: #154db0; }
 .cartes strong { color: #1a5fd0; font-size: 1.15rem; }
+.app-soeur {
+  display: flex; flex-direction: column; gap: 4px;
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid #ddd;
+}
+.app-soeur b { color: #1a5fd0; font-size: 1.05rem; }
 a { color: #1a5fd0; }
 hr { margin: 2em 0 1em; border: none; border-top: 1px solid #ccc; }
 address { font-style: normal; color: #555; }
