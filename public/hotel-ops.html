@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Ops — システム要件定義書 | Simon Depussay</title>
+  <meta name="description" content="Hotel Ops（ホテル業務システム）のシステム要件定義書。客室清掃・お客様対応・多言語チャットをひとつにまとめる Web アプリ。ユースケース図、シーケンス図、画面遷移図、ER 図、機能一覧、画面設計、非機能要件。">
+  <link rel="canonical" href="https://simondepussay.com/hotel-ops.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://simondepussay.com/hotel-ops.html">
+  <meta property="og:site_name" content="Simon Depussay">
+  <meta property="og:title" content="Hotel Ops — システム要件定義書">
+  <meta property="og:description" content="客室清掃・お客様対応・多言語チャットをひとつにまとめる Web アプリ（Azure Static Web Apps・Functions・Table Storage・Web PubSub・Translator）。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://simondepussay.com/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="photo.png">
+  <link rel="apple-touch-icon" href="photo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="kanji-otter.css">
+  <link rel="stylesheet" href="hotel-ops.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Hotel Ops",
+  "url": "https://orange-coast-0d9dde800.5.azurestaticapps.net",
+  "sameAs": ["https://github.com/simondepussay/hotel-ops"],
+  "inLanguage": "ja",
+  "applicationCategory": "BusinessApplication",
+  "author": { "@type": "Person", "name": "Simon Depussay", "url": "https://simondepussay.com/" },
+  "description": "旅館・ビジネスホテルの客室清掃の状況共有と、お客様からの依頼・多言語チャットをひとつの画面で扱う Web アプリ。Azure Static Web Apps、Azure Functions、Table Storage、Web PubSub、AI Translator。"
+}
+  </script>
+</head>
+<body class="etude req">
+  <nav class="retour">
+    <a href="./">← ポートフォリオ</a>
+  </nav>
+
+  <header class="hero">
+    <p class="surtitre">SD16 課題02 · システム要件定義書</p>
+    <h1>Hotel Ops</h1>
+    <p><b>Hotel Ops（ホテル業務システム）</b><br>客室清掃・お客様対応・多言語チャットをひとつにまとめる Web アプリ</p>
+    <div class="couverture">
+      <img src="hotel-ops/okami.png" width="342" height="400" alt="お辞儀をする女将のイラスト">
+      <img src="hotel-ops/hotel.png" width="395" height="400" alt="窓から人や動物がのぞくホテルのイラスト">
+    </div>
+    <p class="meta"><span>作成日：2026年12月1日</span><span>版：1.4</span><span>作成：Depussay Simon</span></p>
+    <div class="liens">
+      <a href="https://orange-coast-0d9dde800.5.azurestaticapps.net" target="_blank" rel="noopener">公開 URL（仮）</a>
+      <a href="https://github.com/simondepussay/hotel-ops" target="_blank" rel="noopener">コード（GitHub）</a>
+    </div>
+  </header>
+
+  <nav class="sommaire" aria-label="目次">
+    <b>目次</b>
+    <ol>
+      <li><a href="#gaiyou">システム概要</a>
+        <ol><li><a href="#mokuteki">目的</a></li><li><a href="#haikei">背景と課題</a></li><li><a href="#riyousha">利用者</a></li><li><a href="#tokuchou">システムの特徴</a></li></ol></li>
+      <li><a href="#kinou">機能要件</a>
+        <ol><li><a href="#usecase">ユースケース図</a></li><li><a href="#sequence">シーケンス図</a></li><li><a href="#ichiran">機能一覧</a></li></ol></li>
+      <li><a href="#gamen">画面設計</a>
+        <ol><li><a href="#seni">画面遷移図</a></li><li><a href="#gamen-ichiran">画面一覧</a></li><li><a href="#mock">モックアップ</a></li></ol></li>
+      <li><a href="#db">データベース設計</a>
+        <ol><li><a href="#er">ER 図</a></li><li><a href="#table">テーブル一覧</a></li></ol></li>
+      <li><a href="#hikinou">非機能要件</a></li>
+      <li><a href="#kousei">システム構成と使用技術</a></li>
+      <li><a href="#kaizen">今後の改善予定</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="gaiyou">
+    <h2>1. システム概要</h2>
+
+    <h3 id="mokuteki">1.1 目的</h3>
+    <p>Hotel Ops は、旅館・ビジネスホテルの「客室清掃の状況共有」と「お客様からの依頼・問い合わせ」を一つの画面で扱うための Web アプリである。スタッフはスマホや PC のブラウザで客室の状態をリアルタイムに確認・更新し、お客様は客室に置いた QR コードから、自分の言語で依頼やチャットができる。</p>
+
+    <h3 id="haikei">1.2 背景と課題</h3>
+    <ul class="points">
+      <li>清掃の進み具合を、紙のチェック表や内線・無線で伝えているため、フロントが「どの部屋がすぐ使えるか」をすぐに知ることができない。</li>
+      <li>訪日外国人の宿泊が増えているが、スタッフが外国語で対応できる時間帯は限られている。</li>
+      <li>清掃にかかる時間や作業量が記録されておらず、人員配置やシフトを数字で考えることが難しい。</li>
+    </ul>
+
+    <h3 id="riyousha">1.3 利用者</h3>
+    <table class="tableau">
+      <thead><tr><th>利用者</th><th>説明</th></tr></thead>
+      <tbody>
+        <tr><td class="court"><b>お客様</b></td><td>宿泊客。アプリのインストールやアカウント登録は不要。客室の QR コードを読み取り、チェックイン時に受け取った 4 桁の滞在コードで入る。</td></tr>
+        <tr><td class="court"><b>スタッフ</b></td><td>清掃・フロント担当。支配人が作成したアカウントでログインし、自分のホテルの客室・依頼・チャットを扱う。</td></tr>
+        <tr><td class="court"><b>支配人</b></td><td>ホテルの管理者。スタッフの機能に加えて、ホテル・客室・スタッフアカウント・計測モードの管理と、統計の閲覧ができる。</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="tokuchou">1.4 システムの特徴</h3>
+    <ul class="points">
+      <li><b>リアルタイム更新：</b>客室の状態、依頼、チャットは Azure Web PubSub で即座に全端末へ反映される（接続できないときは 15 秒ごとの自動更新に切り替わる）。</li>
+      <li><b>自動翻訳：</b>お客様は 7 言語（日本語・英語・中国語・韓国語・フランス語・スペイン語・ドイツ語）から選べる。メッセージは送信時に Azure Translator で翻訳し、両方の画面で原文も確認できる。</li>
+      <li><b>日本語を標準とするスタッフ画面：</b>日本市場向けのため、スタッフ・支配人の画面は日本語が初期値（英語・フランス語にも切り替え可能）。</li>
+      <li><b>プライバシーへの配慮：</b>チェックアウトすると、その滞在のチャットは削除される。</li>
+    </ul>
+  </section>
+
+  <!-- 2 -->
+  <section id="kinou">
+    <h2>2. 機能要件</h2>
+
+    <h3 id="usecase">2.1 ユースケース図</h3>
+    <p>システムを使う人と、システムで何ができるかを示す。支配人はスタッフの機能をすべて使えるため、汎化（白い三角の矢印）で表している。</p>
+    <figure class="diagramme">
+      <a href="hotel-ops/fig1-usecase.jpg"><img src="hotel-ops/fig1-usecase.jpg" width="1800" height="1395" loading="lazy" alt="ユースケース図：お客様・スタッフ・支配人と、それぞれが使える機能"></a>
+      <figcaption>図 1 ユースケース図</figcaption>
+    </figure>
+
+    <h3 id="sequence">2.2 シーケンス図</h3>
+    <p>代表的な処理として、お客様がチャットでメッセージを送り、スタッフの画面に日本語で表示されるまでの流れを示す。サーバー（API）は翻訳と保存を行ったあと、Web PubSub に短い通知だけを送り、スタッフの画面は通知を受けてから一覧を取りに行く。</p>
+    <figure class="diagramme">
+      <a href="hotel-ops/fig2-sequence.jpg"><img src="hotel-ops/fig2-sequence.jpg" width="1800" height="1339" loading="lazy" alt="シーケンス図：お客様の画面、API、Translator、Table Storage、Web PubSub、スタッフの画面のやりとり"></a>
+      <figcaption>図 2 シーケンス図（チャットメッセージの送信と受信）</figcaption>
+    </figure>
+
+    <h3 id="ichiran">2.3 機能一覧</h3>
+    <p>利用者欄：客＝お客様、ス＝スタッフ、支＝支配人（支配人はスタッフの機能もすべて使える）。</p>
+    <div class="defile">
+    <table class="tableau">
+      <thead><tr><th>大分類</th><th>中分類</th><th>機能 ID</th><th>機能名・内容</th><th>利用者</th></tr></thead>
+      <tbody>
+        <tr><td class="groupe" rowspan="4">共通</td><td class="court">認証</td><td class="id">F-01</td><td>ログイン（ユーザーID とパスワード）</td><td class="court">ス</td></tr>
+        <tr><td class="court">認証</td><td class="id">F-02</td><td>ログアウト</td><td class="court">ス</td></tr>
+        <tr><td class="court">認証</td><td class="id">F-03</td><td>支配人アカウントの新規作成</td><td class="court">支</td></tr>
+        <tr><td class="court">表示</td><td class="id">F-04</td><td>画面の言語切り替え（日本語・English・Français）</td><td class="court">ス</td></tr>
+        <tr><td class="groupe" rowspan="9">客室業務</td><td class="court">客室一覧</td><td class="id">F-05</td><td>客室一覧を階ごとに表示（階の折りたたみ）</td><td class="court">ス</td></tr>
+        <tr><td class="court">客室一覧</td><td class="id">F-06</td><td>状態で絞り込み（すべて・未清掃・清掃中・清掃済）</td><td class="court">ス</td></tr>
+        <tr><td class="court">清掃</td><td class="id">F-07</td><td>清掃状態の変更（未清掃→清掃中→清掃済）</td><td class="court">ス</td></tr>
+        <tr><td class="court">清掃</td><td class="id">F-08</td><td>清掃時間の計測（計測モード ON 時）</td><td class="court">ス</td></tr>
+        <tr><td class="court">清掃</td><td class="id">F-09</td><td>清掃の難易度を記録（かんたん・ふつう・たいへん）</td><td class="court">ス</td></tr>
+        <tr><td class="court">記録</td><td class="id">F-10</td><td>コメントの記録（清掃・消耗品・客室）</td><td class="court">ス</td></tr>
+        <tr><td class="court">記録</td><td class="id">F-11</td><td>客室の履歴を表示</td><td class="court">ス</td></tr>
+        <tr><td class="court">滞在</td><td class="id">F-12</td><td>チェックイン（4 桁の滞在コードを発行）</td><td class="court">ス</td></tr>
+        <tr><td class="court">滞在</td><td class="id">F-13</td><td>チェックアウト（滞在コードとチャットを削除）</td><td class="court">ス</td></tr>
+        <tr><td class="groupe" rowspan="5">お客様対応</td><td class="court">依頼</td><td class="id">F-14</td><td>依頼・新着メッセージの一覧表示（翻訳つき）</td><td class="court">ス</td></tr>
+        <tr><td class="court">依頼</td><td class="id">F-15</td><td>依頼を対応済みにする</td><td class="court">ス</td></tr>
+        <tr><td class="court">通知</td><td class="id">F-16</td><td>新着の通知（音・バイブ・バナー、ON/OFF 切替）</td><td class="court">ス</td></tr>
+        <tr><td class="court">チャット</td><td class="id">F-17</td><td>お客様とのチャット（送信・受信）</td><td class="court">ス・客</td></tr>
+        <tr><td class="court">チャット</td><td class="id">F-18</td><td>メッセージの自動翻訳と原文表示</td><td class="court">ス・客</td></tr>
+        <tr><td class="groupe" rowspan="10">管理</td><td class="court">ホテル</td><td class="id">F-19</td><td>ホテルの登録・一覧表示</td><td class="court">支</td></tr>
+        <tr><td class="court">ホテル</td><td class="id">F-20</td><td>計測モードの ON/OFF</td><td class="court">支</td></tr>
+        <tr><td class="court">客室</td><td class="id">F-21</td><td>客室の一括登録（例：101〜120）</td><td class="court">支</td></tr>
+        <tr><td class="court">客室</td><td class="id">F-22</td><td>客室の編集（部屋番号・階）・削除</td><td class="court">支</td></tr>
+        <tr><td class="court">客室</td><td class="id">F-23</td><td>QR コードの印刷（全室／1 室だけ）</td><td class="court">支</td></tr>
+        <tr><td class="court">スタッフ</td><td class="id">F-24</td><td>スタッフアカウントの作成</td><td class="court">支</td></tr>
+        <tr><td class="court">スタッフ</td><td class="id">F-25</td><td>スタッフのパスワード再設定（ログイン中の端末も無効化）</td><td class="court">支</td></tr>
+        <tr><td class="court">スタッフ</td><td class="id">F-26</td><td>スタッフアカウントの削除</td><td class="court">支</td></tr>
+        <tr><td class="court">統計</td><td class="id">F-27</td><td>日別の清掃客室数・平均清掃時間（7・30・90 日）</td><td class="court">支</td></tr>
+        <tr><td class="court">統計</td><td class="id">F-28</td><td>スタッフ別・客室別の平均清掃時間</td><td class="court">支</td></tr>
+        <tr><td class="groupe" rowspan="5">お客様画面</td><td class="court">入室</td><td class="id">F-29</td><td>言語を選ぶ（7 言語）</td><td class="court">客</td></tr>
+        <tr><td class="court">入室</td><td class="id">F-30</td><td>滞在コードで入室（5 回失敗で 10 分ロック）</td><td class="court">客</td></tr>
+        <tr><td class="court">依頼</td><td class="id">F-31</td><td>依頼を送る（タオル・清掃・備品・不具合・その他）</td><td class="court">客</td></tr>
+        <tr><td class="court">依頼</td><td class="id">F-32</td><td>自分の依頼の状況を確認する</td><td class="court">客</td></tr>
+        <tr><td class="court">チャット</td><td class="id">F-33</td><td>スタッフとのチャット（自分の言語で読み書き）</td><td class="court">客</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <img class="deco" src="hotel-ops/robot.png" width="400" height="363" loading="lazy" alt="">
+  </section>
+
+  <!-- 3 -->
+  <section id="gamen">
+    <h2>3. 画面設計</h2>
+
+    <h3 id="seni">3.1 画面遷移図</h3>
+    <p>上段がスタッフ・支配人、下段がお客様の画面の流れ。客室一覧の上部のタブで「依頼・統計・チーム・設定・QR 印刷」を切り替える。点線は、スタッフとお客様のチャットが同じ会話としてリアルタイムにつながることを表す。</p>
+    <figure class="diagramme">
+      <a href="hotel-ops/fig3-screens.jpg"><img src="hotel-ops/fig3-screens.jpg" width="1800" height="1010" loading="lazy" alt="画面遷移図：スタッフ・支配人の画面とお客様の画面の流れ"></a>
+      <figcaption>図 3 画面遷移図</figcaption>
+    </figure>
+
+    <h3 id="gamen-ichiran">3.2 画面一覧</h3>
+    <div class="defile">
+    <table class="tableau">
+      <thead><tr><th>画面 ID</th><th>画面名</th><th>利用者</th><th>主な機能</th></tr></thead>
+      <tbody>
+        <tr><td class="id">S-01</td><td>ログイン</td><td class="court">スタッフ</td><td>ユーザーID とパスワードで入る。右上で画面の言語を切り替えられる。</td></tr>
+        <tr><td class="id">S-02</td><td>ホテル一覧</td><td class="court">スタッフ</td><td>支配人が持つホテルの一覧。新しいホテルを作成できる。</td></tr>
+        <tr><td class="id">S-03</td><td>客室一覧</td><td class="court">スタッフ</td><td>階ごとに折りたためる。状態で絞り込み。赤い数字はチャットの未読数。</td></tr>
+        <tr><td class="id">S-04</td><td>客室詳細</td><td class="court">スタッフ</td><td>清掃の開始、チェックイン／アウト、滞在コードの表示。</td></tr>
+        <tr><td class="id">S-05</td><td>チャット（スタッフ）</td><td class="court">スタッフ</td><td>お客様の英語を日本語に翻訳して表示。「原文」で元の文も見られる。</td></tr>
+        <tr><td class="id">S-06</td><td>コメント・履歴</td><td class="court">スタッフ</td><td>清掃・消耗品・客室のコメントと、操作の履歴。</td></tr>
+        <tr><td class="id">S-07</td><td>清掃中（タイマー）</td><td class="court">スタッフ</td><td>計測モード ON のとき、清掃の経過時間を表示する。</td></tr>
+        <tr><td class="id">S-08</td><td>難易度の選択</td><td class="court">スタッフ</td><td>清掃を終えるときに「かんたん・ふつう・たいへん」を選ぶ。</td></tr>
+        <tr><td class="id">S-09</td><td>依頼・メッセージ</td><td class="court">スタッフ</td><td>新着メッセージと未対応の依頼。韓国語の依頼も日本語で読める。</td></tr>
+        <tr><td class="id">S-10</td><td>統計（日別）★</td><td class="court">支配人</td><td>期間ごとの清掃客室数・平均時間と日別グラフ。</td></tr>
+        <tr><td class="id">S-11</td><td>統計（スタッフ・客室別）★</td><td class="court">支配人</td><td>スタッフ別・客室別の平均清掃時間。</td></tr>
+        <tr><td class="id">S-12</td><td>チーム</td><td class="court">支配人</td><td>スタッフの作成・パスワード変更・削除。</td></tr>
+        <tr><td class="id">S-13</td><td>設定</td><td class="court">支配人</td><td>計測モード、客室の追加・編集。</td></tr>
+        <tr><td class="id">S-14</td><td>QR コード印刷</td><td class="court">支配人</td><td>1 部屋に 1 つの QR コード。お客様もスタッフも同じコードを使う。</td></tr>
+        <tr><td class="id">G-01</td><td>言語の選択</td><td class="court">お客様</td><td>お客様が最初に見る画面。7 言語から選ぶ。</td></tr>
+        <tr><td class="id">G-02</td><td>滞在コード入力</td><td class="court">お客様</td><td>チェックイン時に受け取った 4 桁のコードを入力する。</td></tr>
+        <tr><td class="id">G-03</td><td>客室ホーム</td><td class="court">お客様</td><td>チャット、依頼のタイル、自分の依頼の状況。</td></tr>
+        <tr><td class="id">G-04</td><td>依頼フォーム</td><td class="court">お客様</td><td>種類を選び、必要ならメッセージを添えて送る。</td></tr>
+        <tr><td class="id">G-05</td><td>チャット（お客様）</td><td class="court">お客様</td><td>スタッフの日本語の返事が英語で表示される。</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="mock">3.3 モックアップ</h3>
+    <p>デモ用のデータ「旅館 さくら」です。</p>
+
+    <h3>スタッフ・支配人の画面</h3>
+    <div class="ecrans">
+      <figure><img src="hotel-ops/s-01.jpg" width="573" height="655" loading="lazy" alt="ログイン画面"><figcaption><b>S-01 ログイン</b>ユーザーID とパスワードで入る。右上で画面の言語を切り替えられる。</figcaption></figure>
+      <figure><img src="hotel-ops/s-02.jpg" width="573" height="638" loading="lazy" alt="ホテル一覧画面"><figcaption><b>S-02 ホテル一覧</b>支配人が持つホテルの一覧。新しいホテルを作成できる。</figcaption></figure>
+      <figure><img src="hotel-ops/s-03.jpg" width="573" height="1240" loading="lazy" alt="客室一覧画面"><figcaption><b>S-03 客室一覧</b>階ごとに折りたためる。状態で絞り込み。赤い数字はチャットの未読数。</figcaption></figure>
+      <figure><img src="hotel-ops/s-04.jpg" width="573" height="1240" loading="lazy" alt="客室詳細画面"><figcaption><b>S-04 客室詳細</b>清掃の開始、チェックイン／アウト、滞在コードの表示。</figcaption></figure>
+      <figure><img src="hotel-ops/s-05.jpg" width="573" height="1240" loading="lazy" alt="スタッフのチャット画面"><figcaption><b>S-05 チャット（スタッフ）</b>お客様の英語を日本語に翻訳して表示。「原文」で元の文も見られる。</figcaption></figure>
+      <figure><img src="hotel-ops/s-06.jpg" width="573" height="1240" loading="lazy" alt="コメント・履歴画面"><figcaption><b>S-06 コメント・履歴</b>清掃・消耗品・客室のコメントと、操作の履歴。</figcaption></figure>
+      <figure><img src="hotel-ops/s-07.jpg" width="573" height="1240" loading="lazy" alt="清掃中のタイマー画面"><figcaption><b>S-07 清掃中（タイマー）</b>計測モード ON のとき、清掃の経過時間を表示する。</figcaption></figure>
+      <figure><img src="hotel-ops/s-08.jpg" width="573" height="1240" loading="lazy" alt="難易度の選択画面"><figcaption><b>S-08 難易度の選択</b>清掃を終えるときに「かんたん・ふつう・たいへん」を選ぶ。</figcaption></figure>
+      <figure><img src="hotel-ops/s-09.jpg" width="573" height="1142" loading="lazy" alt="依頼・メッセージ画面"><figcaption><b>S-09 依頼・メッセージ</b>新着メッセージと未対応の依頼。韓国語の依頼も日本語で読める。</figcaption></figure>
+      <figure><img src="hotel-ops/s-10.jpg" width="573" height="1240" loading="lazy" alt="日別統計画面"><figcaption><b>S-10 統計（日別）★</b>期間ごとの清掃客室数・平均時間と日別グラフ。</figcaption></figure>
+      <figure><img src="hotel-ops/s-11.jpg" width="573" height="1240" loading="lazy" alt="スタッフ・客室別統計画面"><figcaption><b>S-11 統計（スタッフ・客室別）★</b>スタッフ別・客室別の平均清掃時間。</figcaption></figure>
+      <figure><img src="hotel-ops/s-12.jpg" width="573" height="1240" loading="lazy" alt="チーム画面"><figcaption><b>S-12 チーム ★</b>スタッフの作成・パスワード変更・削除。</figcaption></figure>
+      <figure><img src="hotel-ops/s-13.jpg" width="573" height="1240" loading="lazy" alt="設定画面"><figcaption><b>S-13 設定 ★</b>計測モード、客室の追加・編集。</figcaption></figure>
+      <figure><img src="hotel-ops/s-14.jpg" width="573" height="1240" loading="lazy" alt="QR コード印刷画面"><figcaption><b>S-14 QR コード印刷 ★</b>1 部屋に 1 つの QR コード。お客様もスタッフも同じコードを使う。</figcaption></figure>
+    </div>
+
+    <h3>お客様の画面</h3>
+    <div class="ecrans">
+      <figure><img src="hotel-ops/g-01.jpg" width="600" height="1299" loading="lazy" alt="言語の選択画面"><figcaption><b>G-01 言語の選択</b>お客様が最初に見る画面。7 言語から選ぶ。</figcaption></figure>
+      <figure><img src="hotel-ops/g-02.jpg" width="600" height="1299" loading="lazy" alt="滞在コード入力画面"><figcaption><b>G-02 滞在コード入力</b>チェックイン時に受け取った 4 桁のコードを入力する。</figcaption></figure>
+      <figure><img src="hotel-ops/g-03.jpg" width="600" height="1299" loading="lazy" alt="客室ホーム画面"><figcaption><b>G-03 客室ホーム</b>チャット、依頼のタイル、自分の依頼の状況。</figcaption></figure>
+      <figure><img src="hotel-ops/g-04.jpg" width="600" height="1299" loading="lazy" alt="依頼フォーム画面"><figcaption><b>G-04 依頼フォーム</b>種類を選び、必要ならメッセージを添えて送る。</figcaption></figure>
+      <figure><img src="hotel-ops/g-05.jpg" width="600" height="1299" loading="lazy" alt="お客様のチャット画面"><figcaption><b>G-05 チャット（お客様）</b>スタッフの日本語の返事が英語で表示される。</figcaption></figure>
+      <figure><img src="hotel-ops/robot-front.png" width="225" height="400" loading="lazy" alt="" style="border:0;background:none;max-width:160px;margin:auto"></figure>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="db">
+    <h2>4. データベース設計</h2>
+
+    <h3 id="er">4.1 ER 図</h3>
+    <p>データは Azure Table Storage（NoSQL のキー・バリュー型）に保存する。主キーは PartitionKey と RowKey の組み合わせで、よく一緒に読むデータが同じ PartitionKey になるように設計した。</p>
+    <figure class="diagramme">
+      <a href="hotel-ops/fig4-er.jpg"><img src="hotel-ops/fig4-er.jpg" width="1800" height="1399" loading="lazy" alt="ER 図：users、hotels、rooms、roomcodes、events、requests、messages、cleanings の関係"></a>
+      <figcaption>図 4 ER 図</figcaption>
+    </figure>
+
+    <h3 id="table">4.2 テーブル一覧</h3>
+    <div class="defile">
+    <table class="tableau">
+      <thead><tr><th>テーブル</th><th>内容</th><th>主キー</th><th>補足</th></tr></thead>
+      <tbody>
+        <tr><td class="id">users</td><td>スタッフ・支配人のアカウント</td><td class="court">username</td><td>パスワードはハッシュで保存。pv（版数）でパスワード変更時に古いログインを無効化。</td></tr>
+        <tr><td class="id">hotels</td><td>ホテル</td><td class="court">hotelId</td><td>ownerId で支配人と結ぶ。計測モードを持つ。</td></tr>
+        <tr><td class="id">rooms</td><td>客室と現在の滞在</td><td class="court">hotelId + roomId</td><td>清掃状態、滞在 ID・滞在コード、未読数などを持つ。</td></tr>
+        <tr><td class="id">roomcodes</td><td>QR コードの索引</td><td class="court">code</td><td>QR の 8 文字コードと客室を結ぶ索引。まずこの表でホテル ID と客室 ID を取得し、次にその客室を直接読む（全客室を探す必要がない）。</td></tr>
+        <tr><td class="id">events</td><td>客室の履歴</td><td class="court">roomId + rowKey</td><td>清掃開始・完了、コメント、チェックイン／アウトを記録。</td></tr>
+        <tr><td class="id">requests</td><td>お客様の依頼</td><td class="court">hotelId + rowKey</td><td>原文と翻訳（JSON）、対応状況を持つ。</td></tr>
+        <tr><td class="id">messages</td><td>チャット</td><td class="court">stayId + timeKey</td><td>滞在ごとに 1 つの会話。チェックアウトで削除。</td></tr>
+        <tr><td class="id">cleanings</td><td>清掃記録（統計用）</td><td class="court">hotelId + rowKey</td><td>統計を 1 回の検索で読めるよう、ホテルごとにまとめる。</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <img class="deco" src="hotel-ops/cartons.png" width="400" height="348" loading="lazy" alt="">
+  </section>
+
+  <!-- 5 -->
+  <section id="hikinou">
+    <h2>5. 非機能要件</h2>
+    <table class="tableau">
+      <thead><tr><th>項目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td class="court"><b>セキュリティ</b></td><td>パスワードは scrypt でハッシュ化して保存。ログイン情報は署名つきトークンで、リクエストのたびにアカウントを確認する（削除・パスワード変更したスタッフはすぐに使えなくなる）。滞在コードは 5 回間違えると 10 分ロック。</td></tr>
+        <tr><td class="court"><b>権限</b></td><td>スタッフは自分のホテルだけ、支配人は自分が持つホテルだけを操作できる。管理機能と統計は支配人のみ。</td></tr>
+        <tr><td class="court"><b>リアルタイム性</b></td><td>客室の状態・依頼・チャットは数秒以内に他の端末へ反映する。リアルタイム接続が切れたときは 15〜20 秒ごとの自動更新で補う。</td></tr>
+        <tr><td class="court"><b>多言語</b></td><td>スタッフ画面：日本語（標準）・英語・フランス語。お客様画面：7 言語。メッセージと依頼の自由記入欄は自動翻訳。</td></tr>
+        <tr><td class="court"><b>使いやすさ</b></td><td>スマホで片手で使えるように大きなボタンと色分け（未清掃・清掃中・清掃済）。お客様はアプリのインストールが不要。</td></tr>
+        <tr><td class="court"><b>プライバシー</b></td><td>お客様の名前や連絡先は保存しない。チャットはチェックアウト時に削除する。</td></tr>
+        <tr><td class="court"><b>運用コスト</b></td><td>Azure の無料プランで動く構成（Static Web Apps Free、Web PubSub Free、Translator F0）。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 6 -->
+  <section id="kousei">
+    <h2>6. システム構成と使用技術</h2>
+    <table class="tableau">
+      <thead><tr><th>構成要素</th><th>使用技術</th></tr></thead>
+      <tbody>
+        <tr><td class="court"><b>フロントエンド</b></td><td>HTML / CSS / JavaScript</td></tr>
+        <tr><td class="court"><b>ホスティング</b></td><td>Azure Static Web Apps</td></tr>
+        <tr><td class="court"><b>API</b></td><td>Azure Functions（Node.js、Static Web Apps のマネージド API）</td></tr>
+        <tr><td class="court"><b>データベース</b></td><td>Azure Table Storage</td></tr>
+        <tr><td class="court"><b>リアルタイム通信</b></td><td>Azure Web PubSub（WebSocket）</td></tr>
+        <tr><td class="court"><b>翻訳</b></td><td>Azure AI Translator</td></tr>
+        <tr><td class="court"><b>ソース管理・デプロイ</b></td><td>GitHub（公開リポジトリ）、GitHub Actions で自動デプロイ（main ブランチ）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7 -->
+  <section id="kaizen">
+    <h2>7. 今後の改善予定</h2>
+    <ul class="ameliorations">
+      <li><b>ホテルの簡易マップ作成</b>支配人が、ホテルの簡単な地図（フロア、客室、施設の位置など）を作成できるようにする。</li>
+      <li><b>ホテル情報の追加</b>支配人が、朝食の時間などホテルに関する情報を自由に追加できるようにする。作成と編集は、だれでも簡単にできることを重視する。</li>
+      <li><b>施設・アクティビティの予約</b>お客様が、浴場の利用時間やアクティビティの時間枠を予約できるようにする。</li>
+      <li><b>役割（ロール）の追加</b>お客様のランク（会員レベルなど）や、スタッフの職種（清掃、フロント、レストランなど）ごとに、異なる役割と権限を設定できるようにする。</li>
+      <li><b>待ち時間用のミニゲーム</b>お客様が待っている間に楽しめる、ホテルをテーマにした簡単なゲームを追加する。</li>
+    </ul>
+    <img class="deco" src="hotel-ops/ojigi.png" width="242" height="400" loading="lazy" alt="お辞儀をするスタッフのイラスト">
+  </section>
+
+  <footer class="pied">
+    <p>イラスト：いらすとや　·　<a href="./">← ポートフォリオに戻る</a></p>
+  </footer>
+</body>
+</html>
