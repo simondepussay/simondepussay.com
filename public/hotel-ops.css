@@ -1,0 +1,52 @@
+/* Page Hotel Ops : la システム要件定義書 (SD16 課題02), en japonais seulement.
+   Complète style.css, kanji-otter.css (mise en page) et clean-work.css (galerie). */
+
+.couverture { display: flex; gap: 20px; align-items: flex-end; justify-content: center; margin: 20px 0 4px; }
+.couverture img { height: 150px; width: auto; }
+
+.sommaire { margin: 16px 0 0; padding: 16px 20px; border: 1px solid #e3e6ec; border-radius: 14px; background: #fff; }
+.sommaire ol { margin: 6px 0 0; padding-left: 1.4em; line-height: 1.8; }
+.sommaire ol ol { padding-left: 1.2em; font-size: 0.92rem; }
+.sommaire a { text-decoration: none; }
+
+.req p, .req li { line-height: 1.8; }
+.req h3 { margin-top: 28px; }
+.req ul.points { padding-left: 1.2em; }
+.req ul.points li { margin-bottom: 6px; }
+
+.tableau { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+.tableau th, .tableau td { padding: 8px 10px; border-bottom: 1px solid #e3e6ec; text-align: left; vertical-align: top; line-height: 1.6; }
+.tableau th { font-size: 0.8rem; color: #555; border-bottom: 2px solid #1a5fd0; white-space: nowrap; }
+.tableau td.id, .tableau td.court { white-space: nowrap; }
+.tableau td.id { font-weight: 700; color: #1a5fd0; }
+.tableau td.groupe { font-weight: 700; background: #f4f7fd; }
+.defile { overflow-x: auto; }
+.defile .tableau { min-width: 560px; }
+
+.diagramme { margin: 16px 0 0; padding: 12px; border: 1px solid #e3e6ec; border-radius: 14px; background: #fff; }
+.diagramme a { display: block; }
+.diagramme img { display: block; width: 100%; height: auto; }
+.diagramme figcaption { margin-top: 10px; text-align: center; font-size: 0.9rem; color: #444; }
+
+.ecrans { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 14px; }
+.ecrans figure { margin: 0; width: calc((100% - 36px) / 3); }
+.ecrans img { display: block; width: 100%; height: auto; border: 1px solid #e3e6ec; border-radius: 12px; background: #fff; }
+.ecrans figcaption { margin-top: 6px; font-size: 0.85rem; line-height: 1.5; color: #444; }
+.ecrans figcaption b { display: block; color: #111; }
+@media (max-width: 560px) { .ecrans figure { width: calc((100% - 18px) / 2); } }
+
+.deco { display: block; margin: 18px auto 0; width: auto; height: 130px; }
+.ameliorations li { margin-bottom: 12px; line-height: 1.7; }
+.ameliorations b { display: block; }
+
+/* Zoom des 図 (hotel-ops.js) */
+.diagramme a { cursor: zoom-in; position: relative; }
+.diagramme a::after { content: "＋ 拡大"; position: absolute; right: 8px; bottom: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(17, 24, 39, 0.72); color: #fff; font-size: 0.78rem; }
+.zoom { position: fixed; inset: 0; z-index: 1000; background: rgba(12, 16, 24, 0.97); display: flex; flex-direction: column; }
+.zoom[hidden] { display: none; }
+.zoom-scene { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.zoom-scene img { max-width: none; background: #fff; border-radius: 6px; transform-origin: center center; will-change: transform; pointer-events: none; }
+.zoom-barre { position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; gap: 6px; }
+.zoom-barre button { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); min-width: 44px; height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #111; font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.zoom-barre button:hover { background: #fff; }
+.zoom-aide { position: absolute; z-index: 2; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 5px 14px; border-radius: 999px; background: rgba(17, 24, 39, 0.8); text-align: center; color: rgba(255, 255, 255, 0.85); font-size: 0.8rem; pointer-events: none; }
