@@ -3,8 +3,6 @@
 
 .couverture { display: flex; gap: 20px; align-items: flex-end; justify-content: center; margin: 20px 0 4px; }
 .couverture img { height: 150px; width: auto; }
-.meta { margin: 6px 0 0; font-size: 0.9rem; color: #555; }
-.meta span + span::before { content: "・"; margin: 0 4px; color: #999; }
 
 .sommaire { margin: 16px 0 0; padding: 16px 20px; border: 1px solid #e3e6ec; border-radius: 14px; background: #fff; }
 .sommaire ol { margin: 6px 0 0; padding-left: 1.4em; line-height: 1.8; }
@@ -30,13 +28,25 @@
 .diagramme img { display: block; width: 100%; height: auto; }
 .diagramme figcaption { margin-top: 10px; text-align: center; font-size: 0.9rem; color: #444; }
 
-.ecrans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 14px; }
-.ecrans figure { margin: 0; }
+.ecrans { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 14px; }
+.ecrans figure { margin: 0; width: calc((100% - 36px) / 3); }
 .ecrans img { display: block; width: 100%; height: auto; border: 1px solid #e3e6ec; border-radius: 12px; background: #fff; }
 .ecrans figcaption { margin-top: 6px; font-size: 0.85rem; line-height: 1.5; color: #444; }
 .ecrans figcaption b { display: block; color: #111; }
-@media (max-width: 560px) { .ecrans { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .ecrans figure { width: calc((100% - 18px) / 2); } }
 
 .deco { display: block; margin: 18px auto 0; width: auto; height: 130px; }
 .ameliorations li { margin-bottom: 12px; line-height: 1.7; }
 .ameliorations b { display: block; }
+
+/* Zoom des 図 (hotel-ops.js) */
+.diagramme a { cursor: zoom-in; position: relative; }
+.diagramme a::after { content: "＋ 拡大"; position: absolute; right: 8px; bottom: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(17, 24, 39, 0.72); color: #fff; font-size: 0.78rem; }
+.zoom { position: fixed; inset: 0; z-index: 1000; background: rgba(12, 16, 24, 0.97); display: flex; flex-direction: column; }
+.zoom[hidden] { display: none; }
+.zoom-scene { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.zoom-scene img { max-width: none; background: #fff; border-radius: 6px; transform-origin: center center; will-change: transform; pointer-events: none; }
+.zoom-barre { position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; gap: 6px; }
+.zoom-barre button { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); min-width: 44px; height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #111; font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.zoom-barre button:hover { background: #fff; }
+.zoom-aide { position: absolute; z-index: 2; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 5px 14px; border-radius: 999px; background: rgba(17, 24, 39, 0.8); text-align: center; color: rgba(255, 255, 255, 0.85); font-size: 0.8rem; pointer-events: none; }
