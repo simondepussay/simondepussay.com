@@ -30,7 +30,7 @@
   "inLanguage": "ja",
   "applicationCategory": "BusinessApplication",
   "author": { "@type": "Person", "name": "Simon Depussay", "url": "https://simondepussay.com/" },
-  "description": "旅館・ビジネスホテルの客室清掃の状況共有と、お客様からの依頼・多言語チャットをひとつの画面で扱う Web アプリ。Azure Static Web Apps、Azure Functions、Table Storage、Web PubSub、AI Translator。"
+  "description": "旅館・ビジネスホテルの客室清掃の状況共有と、お客様からの依頼・多言語チャットをひとつの画面で扱う Web アプリと、スタッフ・支配人用の iPhone アプリ（SwiftUI）。Azure Static Web Apps、Azure Functions、Table Storage、Web PubSub、AI Translator。"
 }
   </script>
 </head>
@@ -40,22 +40,69 @@
   </nav>
 
   <header class="hero">
-    <p class="surtitre">SD16 課題02 · システム要件定義書</p>
+    <p class="surtitre">SD16 課題02 · システム要件定義書 ＋ 最新版</p>
     <h1>Hotel Ops</h1>
-    <p><b>Hotel Ops（ホテル業務システム）</b><br>客室清掃・お客様対応・多言語チャットをひとつにまとめる Web アプリ</p>
+    <p><b>Hotel Ops（ホテル業務システム）</b><br>客室清掃・お客様対応・多言語チャットをひとつにまとめる Web アプリと iPhone アプリ</p>
     <div class="couverture">
       <img src="hotel-ops/okami.png" width="342" height="400" alt="お辞儀をする女将のイラスト">
       <img src="hotel-ops/hotel.png" width="395" height="400" alt="窓から人や動物がのぞくホテルのイラスト">
     </div>
     <div class="liens">
+      <a href="#tameshite">デモを試す</a>
       <a href="https://orange-coast-0d9dde800.5.azurestaticapps.net" target="_blank" rel="noopener">公開 URL（仮）</a>
       <a href="https://github.com/simondepussay/hotel-ops" target="_blank" rel="noopener">コード（GitHub）</a>
     </div>
   </header>
 
+  <section id="saishin" class="saishin">
+    <h2>最新版（2026年12月）</h2>
+    <p>下の要件定義書（12月1日提出）のあと、「今後の改善予定」に書いた機能をすべて作り、スタッフ・支配人用の iPhone アプリも追加しました。</p>
+
+    <h3 id="tameshite">お客様の画面を試す</h3>
+    <p>スマホで QR コードを読み取るか、リンクを開いて、言語を選び、滞在コードを入力してください。デモ用の架空のホテルです（アプリのインストールやアカウントは不要）。</p>
+    <div class="demo-qr">
+      <a class="demo-carte" href="https://orange-coast-0d9dde800.5.azurestaticapps.net/r/HB5B6F2Y" target="_blank" rel="noopener">
+        <img src="hotel-ops/qr-305.svg" width="140" height="140" alt="305号室の QR コード">
+        <span><small>ホテル みなと桜 浅草</small><b>305号室</b><small>滞在コード</small><code>3050</code></span>
+      </a>
+      <a class="demo-carte" href="https://orange-coast-0d9dde800.5.azurestaticapps.net/r/484ZQKWD" target="_blank" rel="noopener">
+        <img src="hotel-ops/qr-202.svg" width="140" height="140" alt="202号室の QR コード">
+        <span><small>湯けむりの宿 月見庵</small><b>202号室</b><small>滞在コード</small><code>2020</code></span>
+      </a>
+    </div>
+    <p class="note">チャットで送ったメッセージは日本語に翻訳されてスタッフに届きます。ほかの人も同じ部屋を試すので、内容は公開されるものと考えてください。滞在コードはデモを作り直すと元に戻ります。</p>
+    <div class="ecrans">
+      <figure><img src="hotel-ops/web-guest-home.jpg" width="750" height="1624" loading="lazy" alt="お客様の客室ホーム（英語）"><figcaption><b>客室ホーム</b>チャット、ホテル情報、館内マップ、ゲーム、施設の予約。</figcaption></figure>
+      <figure><img src="hotel-ops/web-guest-chat.jpg" width="750" height="1624" loading="lazy" alt="お客様のチャット（英語）"><figcaption><b>チャット</b>スタッフの日本語の返事が英語で届く。「Show original」で原文。</figcaption></figure>
+    </div>
+
+    <h3 id="iphone">iPhone アプリ（スタッフ・支配人用）</h3>
+    <p>SwiftUI で作ったネイティブアプリ。Web 版と同じ API を使うので、サーバー側の変更はありません。清掃スタッフは、客室一覧から「開始」と難易度の 2 タップで 1 部屋を終えられます。支配人は全ホテルの状況を最初の画面で確認できます。</p>
+    <div class="ecrans">
+      <figure><img src="hotel-ops/ios-director.jpg" width="570" height="1240" loading="lazy" alt="支配人のホテル一覧"><figcaption><b>マイホテル</b>全ホテルの清掃済・清掃中・滞在中・未対応のリクエスト・未読メッセージ。</figcaption></figure>
+      <figure><img src="hotel-ops/ios-rooms-timing.jpg" width="570" height="1240" loading="lazy" alt="客室一覧と清掃の開始ボタン"><figcaption><b>客室一覧</b>「開始」→「かんたん・ふつう・たいへん」の 2 タップで清掃完了。</figcaption></figure>
+      <figure><img src="hotel-ops/ios-room.jpg" width="570" height="1240" loading="lazy" alt="客室詳細とタイマー"><figcaption><b>客室詳細</b>清掃の経過時間、滞在コード、チェックアウト。</figcaption></figure>
+      <figure><img src="hotel-ops/ios-chat.jpg" width="570" height="1240" loading="lazy" alt="スタッフのチャット"><figcaption><b>チャット</b>韓国語のメッセージを日本語で読み、日本語で返す。</figcaption></figure>
+      <figure><img src="hotel-ops/ios-map.jpg" width="570" height="1240" loading="lazy" alt="館内マップ"><figcaption><b>館内マップ</b>客室の色が清掃状態を表す。タップで客室を開く。</figcaption></figure>
+      <figure><img src="hotel-ops/ios-stats.jpg" width="570" height="1240" loading="lazy" alt="統計"><figcaption><b>統計</b>日別の清掃客室数と、スタッフ別の平均時間（Swift Charts）。</figcaption></figure>
+    </div>
+
+    <h3 id="tsuika">追加した機能</h3>
+    <ul class="points">
+      <li><b>館内マップ：</b>支配人がマス目で階ごとの地図を作る（客室・廊下・エレベーター・浴場など）。お客様は自分の部屋の場所を、スタッフは清掃状態を地図で見られる。</li>
+      <li><b>ホテル情報：</b>朝食・Wi-Fi・浴場などの案内を支配人が書くと、お客様の言語に自動翻訳される。</li>
+      <li><b>施設の予約：</b>貸切風呂や体験の時間枠を、お客様もフロントも予約できる（今日・明日）。</li>
+      <li><b>スタッフの職種：</b>フロント・清掃・マネージャーで、見られる画面と操作を変える（清掃は滞在コードとチャットを見ない）。</li>
+      <li><b>待ち時間のゲーム：</b>お客様向けの神経衰弱。</li>
+      <li><b>デモ用データ：</b>架空の 3 ホテル（93 室）と 1 か月分の清掃記録。</li>
+    </ul>
+  </section>
+
   <nav class="sommaire" aria-label="目次">
     <b>目次</b>
     <ol>
+      <li><a href="#saishin">最新版（2026年12月）</a>
+        <ol><li><a href="#tameshite">お客様の画面を試す</a></li><li><a href="#iphone">iPhone アプリ</a></li><li><a href="#tsuika">追加した機能</a></li></ol></li>
       <li><a href="#gaiyou">システム概要</a>
         <ol><li><a href="#mokuteki">目的</a></li><li><a href="#haikei">背景と課題</a></li><li><a href="#riyousha">利用者</a></li><li><a href="#tokuchou">システムの特徴</a></li></ol></li>
       <li><a href="#kinou">機能要件</a>
@@ -302,6 +349,7 @@
   <!-- 7 -->
   <section id="kaizen">
     <h2>7. 今後の改善予定</h2>
+    <p class="note">2026年12月に、下の 5 つはすべて実装しました（<a href="#tsuika">追加した機能</a>）。</p>
     <ul class="ameliorations">
       <li><b>ホテルの簡易マップ作成</b>支配人が、ホテルの簡単な地図（フロア、客室、施設の位置など）を作成できるようにする。</li>
       <li><b>ホテル情報の追加</b>支配人が、朝食の時間などホテルに関する情報を自由に追加できるようにする。作成と編集は、だれでも簡単にできることを重視する。</li>
