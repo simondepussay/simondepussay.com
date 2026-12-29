@@ -123,155 +123,137 @@
 </head>
 <body class="accueil">
 
-  <div class="barre">
-    <a class="barre-nom" href="#haut">Simon Depussay</a>
-    <nav aria-label="Menu">
-      <a href="#projets"><span class="ja">作品</span> <span class="en">Projects</span></a>
-      <a href="#competences"><span class="ja">スキル</span> <span class="en">Skills</span></a>
-      <a href="#parcours"><span class="ja">経歴</span> <span class="en">Background</span></a>
-      <a href="#developpement"><span class="ja">開発の歩み</span> <span class="en">Coding journey</span></a>
-    </nav>
-    <div class="langue" role="group" aria-label="言語 / Language"><button type="button" data-l="ja" lang="ja">日本語</button><button type="button" data-l="en" lang="en">English</button></div>
-  </div>
+  <div class="langue" role="group" aria-label="言語 / Language"><button type="button" data-l="ja" lang="ja">日本語</button><button type="button" data-l="en" lang="en">English</button></div>
 
-  <header class="hero-accueil" id="haut">
-    <div>
-      <p class="metier"><span class="ja">iOS・Webエンジニア｜東京</span> <span class="en">iOS &amp; web developer · Tokyo</span></p>
+  <header class="profil">
+    <img class="photo" src="photo.png" alt="Simon Depussay">
+    <div class="identite">
       <h1>Simon Depussay <span class="kana ja">シモン デプセ</span></h1>
-      <p class="promesse"><span class="ja">本当に使える機能を、日本で作っています。</span> <span class="en">I build features people can really use.</span></p>
-      <p class="intro"><span class="ja">フランス・スイス出身。ジュネーブ大学で国際関係を学んだあと、日本でアプリとWebの開発に転身しました。</span> <span class="en">Franco-Swiss. After a bachelor in International Relations at the University of Geneva, I moved into app and web development in Japan.</span></p>
-      <div class="contact" id="contact">
-        <a class="bouton" href="mailto:depussay.simon@icloud.com"><span class="ja">連絡する</span> <span class="en">Contact me</span></a>
-        <a class="bouton secondaire" href="https://github.com/simondepussay" target="_blank" rel="noopener">GitHub</a>
-        <span class="dispo"><span class="ja">インターン・就職のご相談歓迎</span> <span class="en">Open to internships &amp; jobs</span></span>
-      </div>
+      <p class="accroche"><span class="ja">iOS・Webエンジニア｜東京<br></span>
+        <span class="en">iOS &amp; web developer · Tokyo</span></p>
     </div>
-    <img class="portrait" src="photo.png" alt="Simon Depussay">
   </header>
 
-  <dl class="reperes">
-    <div><dt><span class="ja">日本語</span> <span class="en">Japanese</span></dt><dd>JLPT N2</dd></div>
-    <div><dt><span class="ja">英語</span> <span class="en">English</span></dt><dd>TOEIC 925</dd></div>
-    <div><dt><span class="ja">フランス語</span> <span class="en">French</span></dt><dd><span class="ja">ネイティブ</span> <span class="en">Native</span></dd></div>
-    <div><dt>Microsoft Azure</dt><dd>AZ-900 · AI-901</dd></div>
-  </dl>
+  <p class="intro"><span class="ja">フランス・スイス出身。ジュネーブ大学で国際関係を学んだあと、日本でアプリとWebの開発に転身しました。「本当に使える機能」を作ることを大切にしています。<br></span>
+    <span class="en">Franco-Swiss. After a bachelor in International Relations at the University of Geneva, I moved into app and web development in Japan. I care about building features people can really use.</span></p>
 
-  <main>
-    <section id="projets">
-      <h2><span class="ja">作品</span> <span class="en">Projects</span></h2>
-      <div class="projets">
-      <article class="projet large">
-        <a class="vignette" href="clean-work.html" tabindex="-1" aria-hidden="true"><img src="img/clean-work.webp" width="960" height="645" alt="" loading="lazy"></a>
-        <div class="projet-texte">
-          <h3>Clean Work</h3>
-          <p><span class="ja">日本人も外国人も使える就活アプリ。応募の管理から、AIによるES添削と模擬面接まで、ひとつの場所で。</span> <span class="en">A job-hunting app for Japanese and international students: applications, AI entry-sheet review and mock interviews in one place.</span></p>
-          <ul class="technos"><li>Web</li><li>iPhone</li><li>iPad</li><li>Azure OpenAI</li><li><span class="ja">国のオープンデータ</span><span class="en">Government open data</span></li><li><span class="ja">自動テスト 503</span><span class="en">503 automated tests</span></li></ul>
-          <div class="liens">
-            <a href="clean-work.html"><span class="ja">設計と運用を見る</span> <span class="en">How it’s built</span></a>
-            <a href="https://cleanwork.simondepussay.com" target="_blank" rel="noopener"><span class="ja">アプリを開く</span> <span class="en">Open the app</span></a>
-            <a href="https://apps.apple.com/jp/app/clean-work/id6826049034" target="_blank" rel="noopener">App Store</a>
-          </div>
-        </div>
-      </article>
-      <article class="projet ">
-        <a class="vignette" href="kanji-otter.html" tabindex="-1" aria-hidden="true"><img src="img/kanji-otter.webp" width="360" height="360" alt="" loading="lazy"></a>
-        <div class="projet-texte">
-          <h3>Kanji Otter</h3>
-          <p><span class="ja">JLPTの漢字（N5〜N1）を、長く楽しく続けられるiPhoneアプリ。600回以上ダウンロードされています。</span> <span class="en">An iPhone app that keeps JLPT kanji (N5 to N1) fun for the long run. Over 600 downloads.</span></p>
-          <ul class="technos"><li>Swift</li><li>Microsoft Entra ID</li><li>Azure</li><li>AdMob</li><li>Firebase</li></ul>
-          <p class="soeur"><span class="ja">同じ仕組みで作った英単語アプリ：<a href="https://apps.apple.com/jp/app/id6802069784" target="_blank" rel="noopener">ラッコ英単語</a>（英検®5級〜2級）</span> <span class="en">Same structure, for English vocabulary: <a href="https://apps.apple.com/jp/app/id6802069784" target="_blank" rel="noopener">Rako Eigo</a> (Eiken grades 5 to 2)</span></p>
-          <div class="liens">
-            <a href="kanji-otter.html"><span class="ja">設計と運用を見る</span> <span class="en">How it’s built</span></a>
-            <a href="https://apps.apple.com/us/app/jlpt-kanji-otter-adventure/id6497395953" target="_blank" rel="noopener">App Store</a>
-            <a href="https://kanjiotter.com" target="_blank" rel="noopener"><span class="ja">サイト</span> <span class="en">Website</span></a>
-          </div>
-        </div>
-      </article>
-      <article class="projet ">
-        <a class="vignette" href="hotel-ops.html#tameshite" tabindex="-1" aria-hidden="true"><img src="img/hotel-ops-ios.webp" width="480" height="1044" alt="" loading="lazy"><img src="img/hotel-ops-web.webp" width="480" height="1039" alt="" loading="lazy"></a>
-        <div class="projet-texte">
-          <h3>Hotel Ops</h3>
-          <p><span class="ja">旅館・ホテルの客室清掃、お客様対応、多言語チャットをひとつに。お客様は客室のQRコードから使えます。</span> <span class="en">Room cleaning, guest requests and multilingual chat in one place, for ryokan and hotels. Guests just scan the QR code in their room.</span></p>
-          <ul class="technos"><li>Web</li><li>SwiftUI</li><li><span class="ja">7言語の自動翻訳</span><span class="en">Translation in 7 languages</span></li><li>Azure Web PubSub</li></ul>
-          <div class="liens">
-            <a href="hotel-ops.html#tameshite"><span class="ja">デモを試す</span> <span class="en">Try the demo</span></a>
-            <a href="hotel-ops.html"><span class="ja">システム要件定義書</span> <span class="en">Requirements (in Japanese)</span></a>
-            <a href="https://orange-coast-0d9dde800.5.azurestaticapps.net" target="_blank" rel="noopener"><span class="ja">アプリ</span> <span class="en">App</span></a>
-            <a href="https://github.com/simondepussay/hotel-ops" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
-      </article>
-      <article class="projet ">
-        <a class="vignette" href="jlpt-etude.html" tabindex="-1" aria-hidden="true"><img src="img/jlpt-etude.webp" width="960" height="600" alt="" loading="lazy"></a>
-        <div class="projet-texte">
-          <h3>JLPT Étude</h3>
-          <p><span class="ja">試験日から計算して、JLPT N1の短いレッスンを毎日自動で作るWebアプリ。</span> <span class="en">A web app that builds a short JLPT N1 lesson every day, paced to your exam date.</span></p>
-          <ul class="technos"><li>Azure Functions</li><li>Blob Storage</li><li><span class="ja">自動テスト 62</span><span class="en">62 automated tests</span></li><li><span class="ja">ロールバックと監視</span><span class="en">Rollback and monitoring</span></li></ul>
-          <div class="liens">
-            <a href="jlpt-etude.html"><span class="ja">設計と運用を見る</span> <span class="en">How it’s built</span></a>
-            <a href="https://jlpt.simondepussay.com" target="_blank" rel="noopener"><span class="ja">アプリを開く</span> <span class="en">Open the app</span></a>
-          </div>
-        </div>
-      </article>
-      <article class="projet ">
-        <a class="vignette" href="methodolodys.html" tabindex="-1" aria-hidden="true"><img src="img/methodolodys.webp" width="960" height="600" alt="" loading="lazy"></a>
-        <div class="projet-texte">
-          <h3>Methodolodys</h3>
-          <p><span class="ja">Dysの子ども向け無料教材サイトを、WordPressから静的サイトへ。ページの処理時間は1.1秒から約7ミリ秒に。</span> <span class="en">Moving a free learning site for dyslexic children from WordPress to a static site. Server time per page went from 1.1 s to about 7 ms.</span></p>
-          <ul class="technos"><li><span class="ja">教材 1,920点</span><span class="en">1,920 resources</span></li><li>5.3 GB</li><li>Python</li><li>Azure Blob Storage</li></ul>
-          <div class="liens">
-            <a href="methodolodys.html"><span class="ja">移行の記録</span> <span class="en">How it was migrated</span></a>
-            <a href="https://thankful-pebble-0daf47300.4.azurestaticapps.net" target="_blank" rel="noopener"><span class="ja">サイト（テスト版）</span> <span class="en">Site (test)</span></a>
-            <a href="https://github.com/simondepussay/methodolodys-static-site" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
-      </article>
-      </div>
+  <nav class="sommaire" aria-label="目次 / Contents">
+    <a href="#projets"><span class="ja">作品</span> <span class="en">Projects</span></a>
+    <a href="#competences"><span class="ja">スキル</span> <span class="en">Skills</span></a>
+    <a href="#parcours"><span class="ja">経歴</span> <span class="en">Background</span></a>
+    <a href="#developpement"><span class="ja">開発の歩み</span> <span class="en">Coding journey</span></a>
+  </nav>
 
-      <h3 class="sous-titre"><span class="ja">ほかの作品</span> <span class="en">Also made</span></h3>
-      <ul class="autres">
-        <li><a href="https://tsurigame.simondepussay.com" target="_blank" rel="noopener">
-          <span><b><span class="ja">釣りシミュレーター</span> <span class="en">Fishing Simulator</span></b>
-          <span class="ja">海の開放、図鑑、水族館とショップがあるJavaScriptのミニゲーム</span> <span class="en">A JavaScript mini-game with seas to unlock, a fish book, an aquarium and a shop</span></span></a></li>
-        <li><a href="https://gray-cliff-055dc5d00.5.azurestaticapps.net/" target="_blank" rel="noopener">
-          <span><b><span class="ja">イラストレーター「こた」</span> <span class="en">Kota Illustrator</span></b>
-          <span class="ja">アーティストのサイト（パソコン・スマートフォン対応）</span> <span class="en">An artist’s website, for desktop and smartphone</span></span></a></li>
-        <li><a href="https://ambitious-rock-08ecb2600.5.azurestaticapps.net/" target="_blank" rel="noopener">
-          <span><b><span class="ja">紅の豚 ファンサイト</span> <span class="en">Porco Rosso fan website</span></b>
-          <span class="ja">映画『紅の豚』のファンサイト（パソコン画面用）</span> <span class="en">A fan site for the film Kurenai no Buta (desktop screens)</span></span></a></li>
-      </ul>
-    </section>
+  <div class="contact" id="contact">
+    <a class="bouton" href="mailto:depussay.simon@icloud.com"><span class="ja">連絡する</span><span class="en"> Contact me</span></a>
+    <span class="dispo"><span class="ja">インターン・就職のご相談歓迎<br></span><span class="en">Open to internships &amp; jobs</span></span>
+  </div>
 
-    <section id="competences">
-      <h2><span class="ja">スキル</span> <span class="en">Skills</span></h2>
-      <dl class="competences">
-        <div><dt>iOS</dt><dd><span>Swift</span> <span>UIKit</span> <span>SwiftUI</span> <span>StoreKit 2</span> <span>WidgetKit</span> <span>Vision</span></dd></div>
-        <div><dt>Web</dt><dd><span>HTML</span> <span>CSS</span> <span>JavaScript</span> <span>TypeScript</span> <span>Node.js</span> <span>WordPress</span></dd></div>
-        <div><dt>Cloud</dt><dd><span>Azure Functions</span> <span>Cosmos DB</span> <span>App Service</span> <span>Static Web Apps</span> <span>Blob Storage</span> <span>Azure OpenAI</span> <span>Microsoft Entra ID</span></dd></div>
-        <div><dt><span class="ja">その他</span><span class="en">Other</span></dt><dd><span>Python</span> <span>Java</span> <span>SQL</span> <span>Firebase</span> <span>Google AdMob</span> <span>Git</span> <span>Xcode</span></dd></div>
-        <div><dt><span class="ja">ビジネス</span><span class="en">Business</span></dt><dd><span><span class="ja">マーケティング</span><span class="en">Marketing</span></span> <span>Excel</span> <span>Adobe Creative Cloud</span></dd></div>
-        <div><dt><span class="ja">資格</span><span class="en">Certifications</span></dt><dd><span><span class="ja">学士（国際関係学）</span><span class="en">BA International Relations</span></span> <span>JLPT N2</span> <span>TOEIC 925</span> <span>AZ-900</span> <span>AI-901</span> <span><span class="ja">J検 システムデザインスキル</span><span class="en">J-Ken System Design</span></span></dd></div>
-      </dl>
-    </section>
+  <section id="projets">
+    <h2><span class="ja">作品</span> <span class="en">Projects</span></h2>
+    <ul class="cartes">
+      <li class="carte">
+        <strong>Clean Work</strong>
+        <p><span class="ja">日本人も外国人も使える就活アプリ。応募の管理、AIによるES添削と模擬面接。Web・iPhone・iPad、Azure OpenAI。</span> <span class="en">A job-hunting app for Japanese and international students: applications, AI entry-sheet review and mock interviews. Web, iPhone and iPad, Azure OpenAI.</span></p>
+        <div class="liens">
+          <a href="clean-work.html"><span class="ja">設計と運用</span> <span class="en">How it’s built</span></a>
+          <a href="https://cleanwork.simondepussay.com" target="_blank" rel="noopener"><span class="ja">アプリ</span> <span class="en">App</span></a>
+          <a href="https://apps.apple.com/jp/app/clean-work/id6826049034" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </li>
+      <li class="carte">
+        <strong>Kanji Otter</strong>
+        <p><span class="ja">JLPTの漢字（N5〜N1）を楽しく続けられるiPhoneアプリ。Swift、Azure。</span> <span class="en">An iPhone app that keeps JLPT kanji (N5 to N1) fun. Swift, Azure.</span></p>
+        <div class="liens">
+          <a href="kanji-otter.html"><span class="ja">設計と運用</span> <span class="en">How it’s built</span></a>
+          <a href="https://apps.apple.com/us/app/jlpt-kanji-otter-adventure/id6497395953" target="_blank" rel="noopener">App Store</a>
+          <a href="https://kanjiotter.com" target="_blank" rel="noopener"><span class="ja">サイト</span> <span class="en">Website</span></a>
+          <a href="https://apps.apple.com/jp/app/id6802069784" target="_blank" rel="noopener"><span class="ja">姉妹アプリ「ラッコ英単語」</span> <span class="en">Sister app: Rako Eigo, English vocabulary</span></a>
+        </div>
+      </li>
+      <li class="carte">
+        <strong>JLPT Étude</strong>
+        <p><span class="ja">JLPT N1の短いレッスンを毎日自動で作るWebアプリ。Azure Functions。</span> <span class="en">A web app that builds a short JLPT N1 lesson every day. Azure Functions.</span></p>
+        <div class="liens">
+          <a href="jlpt-etude.html"><span class="ja">設計と運用</span> <span class="en">How it’s built</span></a>
+          <a href="https://jlpt.simondepussay.com" target="_blank" rel="noopener"><span class="ja">アプリ</span> <span class="en">App</span></a>
+        </div>
+      </li>
+      <li class="carte">
+        <strong>Hotel Ops</strong>
+        <p><span class="ja">旅館・ホテルの客室清掃、お客様対応、多言語チャットをひとつに。Webアプリと、スタッフ用のiPhoneアプリ。7言語の自動翻訳。</span> <span class="en">Room cleaning, guest requests and multilingual chat in one place, for ryokan and hotels. Web app, plus an iPhone app for staff. Automatic translation in 7 languages.</span></p>
+        <div class="liens">
+          <a href="hotel-ops.html#tameshite"><span class="ja">デモを試す</span> <span class="en">Try the demo</span></a>
+          <a href="hotel-ops.html"><span class="ja">システム要件定義書</span> <span class="en">Requirements (in Japanese)</span></a>
+          <a href="https://orange-coast-0d9dde800.5.azurestaticapps.net" target="_blank" rel="noopener"><span class="ja">アプリ</span> <span class="en">App</span></a>
+          <a href="https://github.com/simondepussay/hotel-ops" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </li>
+      <li class="carte">
+        <strong>Methodolodys</strong>
+        <p><span class="ja">Dysの子ども向け無料教材サイトを、WordPressから静的サイトへ移行。教材1,920点、ページの処理時間は1.1秒から約7ミリ秒に。</span> <span class="en">Moving a free learning site for dyslexic children from WordPress to a static site. 1,920 resources; server time per page from 1.1 s to about 7 ms.</span></p>
+        <div class="liens">
+          <a href="methodolodys.html"><span class="ja">移行の記録</span> <span class="en">How it was migrated</span></a>
+          <a href="https://thankful-pebble-0daf47300.4.azurestaticapps.net" target="_blank" rel="noopener"><span class="ja">サイト（テスト版）</span> <span class="en">Site (test)</span></a>
+          <a href="https://github.com/simondepussay/methodolodys-static-site" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </li>
+      <li class="carte">
+        <strong><span class="ja">釣りシミュレーター</span> <span class="en">Fishing Simulator</span></strong>
+        <p><span class="ja">海の開放、図鑑、水族館とショップがあるJavaScriptのミニゲーム。</span> <span class="en">A JavaScript mini-game with seas to unlock, a fish book, an aquarium and a shop.</span></p>
+        <div class="liens">
+          <a href="https://tsurigame.simondepussay.com" target="_blank" rel="noopener"><span class="ja">遊ぶ</span> <span class="en">Play</span></a>
+        </div>
+      </li>
+      <li class="carte">
+        <strong><span class="ja">イラストレーター「こた」</span> <span class="en">Kota Illustrator</span></strong>
+        <p><span class="ja">アーティストのサイト（パソコン・スマートフォン対応）。</span> <span class="en">An artist’s website, for desktop and smartphone.</span></p>
+        <div class="liens">
+          <a href="https://gray-cliff-055dc5d00.5.azurestaticapps.net/" target="_blank" rel="noopener"><span class="ja">サイト</span> <span class="en">Website</span></a>
+        </div>
+      </li>
+      <li class="carte">
+        <strong><span class="ja">紅の豚 ファンサイト</span> <span class="en">Porco Rosso fan website</span></strong>
+        <p><span class="ja">映画『紅の豚』のファンサイト（パソコン画面用）。</span> <span class="en">A fan site for the film Kurenai no Buta (desktop screens).</span></p>
+        <div class="liens">
+          <a href="https://ambitious-rock-08ecb2600.5.azurestaticapps.net/" target="_blank" rel="noopener"><span class="ja">サイト</span> <span class="en">Website</span></a>
+        </div>
+      </li>
+    </ul>
+  </section>
 
-    <section id="parcours">
-      <h2><span class="ja">経歴</span> <span class="en">Background</span></h2>
-      <ol class="ligne">
-        <li class="actuel">
-          <span class="annee">2026–2028</span>
-          <h3><span class="ja">HAL東京 — 情報処理（2年制）</span> <span class="en">HAL Tokyo — Information Processing (2-year program)</span></h3>
-          <p><span class="ja">Web開発・データベース・Azure</span> <span class="en">Web development, databases, Azure</span></p>
-        </li>
-        <li class="prix">
-          <span class="annee"><span class="ja">2026年9月</span> <span class="en">September 2026</span></span>
-          <h3><span class="ja">独創力賞 — 美しいWEBデザイン学内コンペ</span> <span class="en">Originality Award — “Beautiful Web Design” internal competition</span></h3>
-          <p><span class="ja">HAL 3校合同（東京・大阪・名古屋）</span> <span class="en">Across the three HAL campuses (Tokyo, Osaka, Nagoya)</span></p>
-        </li>
-        <li>
-          <span class="annee">2022–2026</span>
-          <h3><span class="ja">仕事・語学・自分のプロジェクト</span> <span class="en">Work, languages and personal projects</span></h3>
-          <div class="colonnes">
-            <div><h4><span class="ja">仕事</span> <span class="en">Work</span></h4>
+  <section id="competences">
+    <h2><span class="ja">スキル</span> <span class="en">Skills</span></h2>
+    <dl class="competences">
+      <dt>iOS</dt>
+      <dd><span>Swift</span><span>UIKit</span><span>SwiftUI</span><span>StoreKit 2</span><span>WidgetKit</span><span>Vision</span></dd>
+      <dt>Web</dt>
+      <dd><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>TypeScript</span><span>WordPress</span></dd>
+      <dt>Cloud</dt>
+      <dd><span>Azure Functions</span><span>Cosmos DB</span><span>App Service</span><span>Static Web Apps</span><span>Blob Storage</span><span>Azure OpenAI</span><span>Microsoft Entra ID</span></dd>
+      <dt><span class="ja">ビジネス</span> <span class="en">Business</span></dt>
+      <dd><span><span class="ja">マーケティング</span> <span class="en">Marketing</span></span><span>Excel</span><span>Adobe Creative Cloud</span></dd>
+      <dt><span class="ja">資格</span> <span class="en">Certifications</span></dt>
+      <dd><span><span class="ja">学士（国際関係学）</span> <span class="en">BA International Relations</span></span><span>JLPT N2</span><span>TOEIC 925</span><span>AZ-900</span><span>AI-901</span><span><span class="ja">J検 システムデザインスキル</span> <span class="en">J-Ken System Design</span></span></dd>
+      <dt><span class="ja">言語</span> <span class="en">Languages</span></dt>
+      <dd><span><span class="ja">フランス語 ネイティブ</span> <span class="en">French, native</span></span><span><span class="ja">英語</span> <span class="en">English</span></span><span><span class="ja">日本語</span> <span class="en">Japanese</span></span></dd>
+      <dt><span class="ja">その他</span> <span class="en">Other</span></dt>
+      <dd><span>Python</span><span>Java</span><span>SQL</span><span>Firebase</span><span>Google AdMob</span><span>Git</span><span>Xcode</span></dd>
+    </dl>
+  </section>
+
+  <section id="parcours">
+    <h2><span class="ja">経歴</span> <span class="en">Background</span></h2>
+    <ul class="parcours">
+      <li>
+        <b>2026–2028 · <span class="ja">HAL東京 — 情報処理（2年制）</span> <span class="en">HAL Tokyo — Information Processing (2-year program)</span></b>
+        <span class="detail"><span class="ja">Web開発・データベース・Azure</span> <span class="en">Web development, databases, Azure</span></span>
+      </li>
+      <li>
+        <b>2022–2026 · <span class="ja">仕事・語学・自分のプロジェクト</span> <span class="en">Work, languages and personal projects</span></b>
+        <div class="colonnes">
+          <div>
+            <h3><span class="ja">仕事</span> <span class="en">Work</span></h3>
             <ul>
               <li><span class="ja">日本の輸出企業でインターン（フランス向け）</span> <span class="en">Internship at a Japanese export company (to France)</span></li>
               <li><span class="ja">アシスタント（日仏間の事務）</span> <span class="en">Assistant, France–Japan administration</span></li>
@@ -279,49 +261,53 @@
               <li><span class="ja">アプリ開発</span> <span class="en">App development</span></li>
               <li><span class="ja">Webサイトの運営</span> <span class="en">Website management</span></li>
               <li><span class="ja">チームで子ども向け教材の開発</span> <span class="en">Educational materials for children, in a team</span></li>
-            </ul></div>
-            <div><h4><span class="ja">語学</span> <span class="en">Languages</span></h4>
+            </ul>
+          </div>
+          <div>
+            <h3><span class="ja">語学</span> <span class="en">Languages</span></h3>
             <ul>
               <li><span class="ja">オーストラリアで1年間、英語を学ぶ</span> <span class="en">One year in Australia to improve my English</span></li>
               <li><span class="ja">日本語を学び、JLPT N2に合格</span> <span class="en">Japanese studies, passed JLPT N2</span></li>
-            </ul></div>
+            </ul>
           </div>
-        </li>
-        <li>
-          <span class="annee">2018–2022</span>
-          <h3><span class="ja">ジュネーブ大学 — 国際関係学 学士（政治学専攻）</span> <span class="en">University of Geneva — Bachelor in International Relations (political science track)</span></h3>
-          <p><span class="ja">慶應義塾大学に交換留学</span> <span class="en">Exchange at Keio University</span></p>
-        </li>
-      </ol>
+        </div>
+      </li>
+      <li>
+        <b>2018–2022 · <span class="ja">ジュネーブ大学 — 国際関係学 学士（政治学専攻）</span> <span class="en">University of Geneva — Bachelor in International Relations (political science track)</span></b>
+        <span class="detail"><span class="ja">慶應義塾大学に交換留学</span> <span class="en">Exchange at Keio University</span></span>
+      </li>
+    </ul>
+    <h3 class="sous-titre"><span class="ja">受賞</span> <span class="en">Award</span></h3>
+    <ul class="parcours recompenses">
+      <li>
+        <b><span class="ja">2026年9月 · 独創力賞 — 美しいWEBデザイン学内コンペ</span> <span class="en">September 2026 · Originality Award — “Beautiful Web Design” internal competition</span></b>
+        <span class="detail"><span class="ja">HAL 3校合同（東京・大阪・名古屋）</span> <span class="en">Across the three HAL campuses (Tokyo, Osaka, Nagoya)</span></span>
+      </li>
+    </ul>
+    <h3 class="sous-titre"><span class="ja">ボランティア</span> <span class="en">Volunteering</span></h3>
+    <ol class="benevolat">
+      <li><span class="eki"><span class="ja">中国</span> <span class="en">China</span></span><p><span class="ja">学校で英語を教える</span><span class="en">Teaching English at a school</span></p></li>
+      <li><span class="eki"><span class="ja">ベトナム</span> <span class="en">Vietnam</span></span><p><span class="ja">困難な状況にある子どもたちの日常のサポート、学生の英語学習と交流</span><span class="en">Daily support for children in difficulty, English and social connection for students</span></p></li>
+      <li><span class="eki"><span class="ja">日本</span> <span class="en">Japan</span></span><p><span class="ja">農場と旅館でのボランティア</span><span class="en">Volunteering on a farm and at a ryokan</span></p></li>
+    </ol>
+  </section>
 
-      <h3 class="sous-titre"><span class="ja">ボランティア</span> <span class="en">Volunteering</span></h3>
-      <ol class="benevolat">
-        <li><span class="eki"><span class="ja">中国</span> <span class="en">China</span></span><p><span class="ja">学校で英語を教える</span> <span class="en">Teaching English at a school</span></p></li>
-        <li><span class="eki"><span class="ja">ベトナム</span> <span class="en">Vietnam</span></span><p><span class="ja">困難な状況にある子どもたちの日常のサポート、学生の英語学習と交流</span> <span class="en">Daily support for children in difficulty, English and social connection for students</span></p></li>
-        <li><span class="eki"><span class="ja">日本</span> <span class="en">Japan</span></span><p><span class="ja">農場と旅館でのボランティア</span> <span class="en">Volunteering on a farm and at a ryokan</span></p></li>
-      </ol>
-    </section>
-
-    <section id="developpement">
-      <h2><span class="ja">開発の歩み</span> <span class="en">Coding journey</span></h2>
-      <ol class="etapes">
-        <li><span class="annee">2021</span><p><span class="ja">Pythonを独学で始める。</span> <span class="en">I teach myself Python.</span></p></li>
-        <li><span class="annee">2022</span><p><span class="ja">年末からXcodeでiOSアプリを作る。最初の約1年半はAIを使わず、自分でコードを書きながら学ぶ。</span> <span class="en">Late in the year, I start building iOS apps with Xcode. For the first year and a half I write all the code myself, without AI.</span></p></li>
-        <li><span class="annee">2024</span><p><span class="ja">AI（GPT-4o）を使い始める。</span> <span class="en">I start using AI (GPT-4o).</span></p></li>
-        <li><span class="annee"><span class="ja">今</span> <span class="en">Today</span></span><p><span class="ja">Claude Codeと一緒に開発。設計・判断・テスト・公開は自分で行う。</span> <span class="en">I build with Claude Code: I design, decide, test and ship.</span></p></li>
-      </ol>
-    </section>
-  </main>
+  <section id="developpement">
+    <h2><span class="ja">開発の歩み</span> <span class="en">Coding journey</span></h2>
+    <p class="recit"><span class="ja">2021年にPythonを独学で始め、2022年末からXcodeでiOSアプリを作っています。最初の約1年半はAIを使わず、自分でコードを書きながら学びました。2024年からAI（GPT-4o）を使い始め、今はClaude Codeと一緒に開発しています。設計・判断・テスト・公開は自分で行っています。<br></span>
+      <span class="en">I taught myself Python in 2021 and started building iOS apps with Xcode in late 2022. For the first year and a half I wrote all the code myself, without AI. I started using AI in 2024 (GPT-4o), and today I build with Claude Code: I design, decide, test and ship.</span></p>
+    <p class="recit-lien"><span class="ja">このサイトのコード</span><span class="en"> Source code of this site:</span> <a href="https://github.com/simondepussay" target="_blank" rel="noopener">GitHub</a></p>
+  </section>
 
   <footer class="pied-accueil">
     <a href="mailto:depussay.simon@icloud.com">depussay.simon@icloud.com</a>
-    <span><span class="ja"><a href="https://github.com/simondepussay/simondepussay.com" target="_blank" rel="noopener">このサイトのコード</a> · 2026-12-29更新</span> <span class="en"><a href="https://github.com/simondepussay/simondepussay.com" target="_blank" rel="noopener">Source code of this site</a> · Updated 2026-12-29</span></span>
-    <small><span class="ja">アクセス数を匿名で計測しています（Cookieなし、IPアドレスの保存なし）。</span> <span class="en">Visits are counted anonymously (no cookies, no IP address stored).</span></small>
+    <span><span class="ja">2026-12-29更新</span> <span class="en">Updated 2026-12-29</span></span>
+    <small><span class="ja">アクセス数を匿名で計測しています（Cookieなし）。</span> <span class="en">Visits are counted anonymously, without cookies.</span></small>
   </footer>
 
   <button type="button" class="chat-bouton" id="ask-ai">
     <img src="robot.png" alt="">
-    <span class="ja">AIに質問</span> <span class="en">Ask my AI</span>
+    <span class="ja">AIに質問</span><span class="en">Ask my AI</span>
   </button>
 
   <script src="chat.js" defer></script>
