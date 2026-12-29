@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="photo.png">
   <link rel="apple-touch-icon" href="photo.png">
+  <script src="site.js"></script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="kanji-otter.css">
   <link rel="stylesheet" href="jlpt-etude.css">
@@ -37,18 +38,19 @@
   </script>
 </head>
 <body class="etude">
-  <nav class="retour">
-    <a href="./">← ポートフォリオ / Portfolio</a>
-  </nav>
+  <div class="barre">
+    <a class="barre-nom" href="./">← <span class="ja">ポートフォリオ</span><span class="en">Portfolio</span></a>
+    <div class="langue" role="group" aria-label="言語 / Language"><button type="button" data-l="ja" lang="ja">日本語</button><button type="button" data-l="en" lang="en">English</button></div>
+  </div>
 
   <header class="hero">
     <p class="surtitre">Case study · Web · iPhone · iPad</p>
     <h1>Clean Work</h1>
-    <p class="slogan">迷わない毎日へ。<span class="en"> Toward days without feeling lost.</span></p>
-    <p>就活に必要なもの（応募と締切、ES、面接練習、履歴書、ニュース）を一か所にまとめたアプリです。日本人も外国人も使えます。アプリが増えすぎて迷う、という問題をなくすことが出発点でした。<br>
+    <p class="slogan"><span class="ja">迷わない毎日へ。</span><span class="en"> Toward days without feeling lost.</span></p>
+    <p><span class="ja">就活に必要なもの（応募と締切、ES、面接練習、履歴書、ニュース）を一か所にまとめたアプリです。日本人も外国人も使えます。アプリが増えすぎて迷う、という問題をなくすことが出発点でした。<br></span>
       <span class="en">An app that gathers everything a job hunt in Japan needs (applications and deadlines, entry sheets, interview practice, résumés, news) in one place, for Japanese and international students alike. The starting point: too many apps, and getting lost between them.</span></p>
     <div class="liens">
-      <a href="https://cleanwork.simondepussay.com" target="_blank" rel="noopener" class="principal">アプリを開く / Open the app</a>
+      <a href="https://cleanwork.simondepussay.com" target="_blank" rel="noopener" class="principal"><span class="ja">アプリを開く</span><span class="en"> Open the app</span></a>
       <a href="https://apps.apple.com/jp/app/clean-work/id6826049034" target="_blank" rel="noopener">App Store</a>
     </div>
   </header>
@@ -57,59 +59,59 @@
   <div class="galerie">
     <figure class="large">
       <img src="clean-work/web-accueil.jpg" width="1280" height="860" alt="Clean Work web home: binder-style tabs, a ticket for the next interview with the weather at the venue, a goal ticket and a large calendar">
-      <figcaption>ホーム：次の面接（会場の天気つき）と目標、カレンダー。<span class="en">Home: the next interview (with the weather at the venue), a goal, and the calendar.</span></figcaption>
+      <figcaption><span class="ja">ホーム：次の面接（会場の天気つき）と目標、カレンダー。</span><span class="en">Home: the next interview (with the weather at the venue), a goal, and the calendar.</span></figcaption>
     </figure>
     <figure class="tiers">
       <img src="clean-work/ios-accueil.jpg" width="600" height="1304" alt="iPhone home screen with the same tickets and calendar">
-      <figcaption>iPhone（SwiftUI）<span class="en">iPhone, native SwiftUI</span></figcaption>
+      <figcaption><span class="ja">iPhone（SwiftUI）</span><span class="en">iPhone, native SwiftUI</span></figcaption>
     </figure>
     <figure class="tiers">
       <img src="clean-work/ios-ouverture.jpg" width="600" height="1304" alt="iPhone launch screen with the logo, the name and the slogan">
-      <figcaption>起動画面 <span class="en">Launch screen</span></figcaption>
+      <figcaption><span class="ja">起動画面</span> <span class="en">Launch screen</span></figcaption>
     </figure>
     <figure class="tiers">
       <img src="clean-work/pub-notification.jpg" width="540" height="960" alt="Frame from the anime-style ad: the student reads the Clean Work notification one hour before her interview">
-      <figcaption>紹介動画（面接1時間前の通知）<span class="en">From the launch video: the notification one hour before the interview</span></figcaption>
+      <figcaption><span class="ja">紹介動画（面接1時間前の通知）</span><span class="en">From the launch video: the notification one hour before the interview</span></figcaption>
     </figure>
   </div>
 
   <!-- Nouveautés -->
   <section>
-    <h2>最近の更新 <span class="en">What's new (October 2026)</span></h2>
-    <p>就活は書類と面接だけではありません。気持ちの波にも付き合えるように「こころ」のタブを作り直し、履歴書は新卒用・アルバイト用の様式を加えました。<br>
+    <h2><span class="ja">最近の更新</span> <span class="en">What's new (October 2026)</span></h2>
+    <p><span class="ja">就活は書類と面接だけではありません。気持ちの波にも付き合えるように「こころ」のタブを作り直し、履歴書は新卒用・アルバイト用の様式を加えました。<br></span>
       <span class="en">A job hunt is not only paperwork and interviews. The Mind tab was rebuilt to help with the ups and downs, and the résumé now comes in new-graduate and part-time versions.</span></p>
     <div class="galerie">
       <figure class="large">
         <img src="clean-work/web-kokoro.jpg" width="1600" height="1075" loading="lazy" alt="Mind tab: the question “how is your inner weather today?” over a sunset sky with a red sun, clouds and a seigaiha wave pattern, then a letter-style note">
-        <figcaption>こころ：今日の天気を選ぶと空が変わります。雨の日が続くと、相談先をそっと案内。<span class="en">Mind: picking today's weather changes the sky. After several rainy days, the app gently points to free counselling.</span></figcaption>
+        <figcaption><span class="ja">こころ：今日の天気を選ぶと空が変わります。雨の日が続くと、相談先をそっと案内。</span><span class="en">Mind: picking today's weather changes the sky. After several rainy days, the app gently points to free counselling.</span></figcaption>
       </figure>
       <figure class="deux-tiers">
         <img src="clean-work/web-journal-livre.jpg" width="1600" height="1075" loading="lazy" alt="The journal opened as a book on a dark background, a page caught halfway through turning in 3D">
-        <figcaption>日記を本のように読む：ページが3Dでめくれます（矢印・キーボード・スワイプ）。<span class="en">Reading the journal as a book: pages turn in 3D (arrows, keyboard or swipe).</span></figcaption>
+        <figcaption><span class="ja">日記を本のように読む：ページが3Dでめくれます（矢印・キーボード・スワイプ）。</span><span class="en">Reading the journal as a book: pages turn in 3D (arrows, keyboard or swipe).</span></figcaption>
       </figure>
       <figure class="tiers">
         <img src="clean-work/web-journal.jpg" width="800" height="1100" loading="lazy" alt="The “take a break” card above the journal: today's lined page and the previous days">
-        <figcaption>ひと休み（1分の呼吸）と日記。AIには送りません。<span class="en">A one-minute breathing break, and the journal, never sent to the AI.</span></figcaption>
+        <figcaption><span class="ja">ひと休み（1分の呼吸）と日記。AIには送りません。</span><span class="en">A one-minute breathing break, and the journal, never sent to the AI.</span></figcaption>
       </figure>
       <figure class="large">
         <img src="clean-work/cv-shinsotsu.jpg" width="1600" height="1130" loading="lazy" alt="Two A4 pages of a generated new-graduate résumé for a fictional student: identity, education, licences, then large boxes for motivation, student achievements and self-PR">
-        <figcaption>履歴書PDF（新卒用）：プロフィールから自動で作成。標準・新卒用・アルバイト用の3様式。※架空の人物です。<span class="en">Résumé PDF, new-graduate version, generated from the profile; standard, new-graduate and part-time layouts. The person is fictional.</span></figcaption>
+        <figcaption><span class="ja">履歴書PDF（新卒用）：プロフィールから自動で作成。標準・新卒用・アルバイト用の3様式。※架空の人物です。</span><span class="en">Résumé PDF, new-graduate version, generated from the profile; standard, new-graduate and part-time layouts. The person is fictional.</span></figcaption>
       </figure>
       <figure class="moitie">
         <img src="clean-work/web-calendrier.jpg" width="1600" height="950" loading="lazy" alt="Calendar for November with a large red “11”, the traditional month name 霜月, interviews, deadlines, goals and holidays">
-        <figcaption>カレンダー：月の和名（霜月）と祝日。<span class="en">Calendar with the traditional month name (霜月) and public holidays.</span></figcaption>
+        <figcaption><span class="ja">カレンダー：月の和名（霜月）と祝日。</span><span class="en">Calendar with the traditional month name and public holidays.</span></figcaption>
       </figure>
       <figure class="moitie">
         <img src="clean-work/web-info.jpg" width="1600" height="1075" loading="lazy" alt="Info tab: the latest headlines from NHK, JETRO and The Japan Times, with a link to the Ministry of Labour's announcements">
-        <figcaption>情報：毎朝AIが5件（NHK・JETRO・Japan Times）を選び、最大5ページで古いものは消えます。<span class="en">Info: each morning the AI picks 5 items (NHK, JETRO, The Japan Times); at most 5 pages, older news is dropped.</span></figcaption>
+        <figcaption><span class="ja">情報：毎朝AIが5件（NHK・JETRO・Japan Times）を選び、最大5ページで古いものは消えます。</span><span class="en">Info: each morning the AI picks 5 items (NHK, JETRO, The Japan Times); at most 5 pages, older news is dropped.</span></figcaption>
       </figure>
     </div>
   </section>
 
   <!-- 1. Architecture -->
   <section>
-    <h2>1. 全体の構成 <span class="en">Architecture</span></h2>
-    <p>Web（React）とiPhone・iPad（SwiftUI）が同じAPIを使います。サーバーは自分で管理せず、すべてAzureのマネージドサービス。秘密の鍵はサーバー側だけに置き、ブラウザやアプリには出しません。<br>
+    <h2>1. <span class="ja">全体の構成</span> <span class="en">Architecture</span></h2>
+    <p><span class="ja">Web（React）とiPhone・iPad（SwiftUI）が同じAPIを使います。サーバーは自分で管理せず、すべてAzureのマネージドサービス。秘密の鍵はサーバー側だけに置き、ブラウザやアプリには出しません。<br></span>
       <span class="en">The web app (React) and the iPhone/iPad app (SwiftUI) share one API. No servers to manage: everything runs on Azure managed services, and every secret key stays on the server side, never in the browser or the app.</span></p>
 
     <figure class="schema">
@@ -121,7 +123,7 @@
         <rect x="20" y="20" width="230" height="150" rx="18" class="tel"/>
         <text x="135" y="50" class="titre-boite" text-anchor="middle">Web</text>
         <text x="135" y="72" class="petit" text-anchor="middle">React 19 · Vite · TypeScript</text>
-        <text x="135" y="96" class="petit" text-anchor="middle">PC · スマホ / phone</text>
+        <text x="135" y="96" class="petit" text-anchor="middle"><tspan class="ja">PC · スマホ</tspan><tspan class="en">PC · phone</tspan></text>
         <text x="135" y="120" class="petit" text-anchor="middle">MSAL (sign-in) · 60 s read cache</text>
         <text x="135" y="144" class="petit" text-anchor="middle">tab code loaded on first use</text>
         <rect x="20" y="190" width="230" height="160" rx="18" class="tel"/>
@@ -161,9 +163,9 @@
           <text x="135" y="404" text-anchor="middle">Apple Push (APNs)</text>
           <text x="135" y="422" text-anchor="middle" class="petit">HTTP/2 · ES256 token, no SDK</text>
           <rect x="20" y="452" width="230" height="128" rx="12"/>
-          <text x="135" y="476" text-anchor="middle">公的・オープンデータ</text>
+          <text x="135" y="476" text-anchor="middle"><tspan class="ja">公的・オープンデータ</tspan><tspan class="en">Public &amp; open data</tspan></text>
           <text x="135" y="494" text-anchor="middle">Open data</text>
-          <text x="135" y="514" text-anchor="middle" class="petit">gBizINFO (METI) · 国土地理院</text>
+          <text x="135" y="514" text-anchor="middle" class="petit"><tspan class="ja">gBizINFO (METI) · 国土地理院</tspan><tspan class="en">gBizINFO (METI) · GSI Japan</tspan></text>
           <text x="135" y="532" text-anchor="middle" class="petit">Open-Meteo · holidays-jp</text>
           <text x="135" y="550" text-anchor="middle" class="petit">zipcloud · RSS (NHK, JETRO,</text>
           <text x="135" y="568" text-anchor="middle" class="petit">The Japan Times)</text>
@@ -196,111 +198,111 @@
 
   <!-- 2. APIs -->
   <section>
-    <h2>2. APIの選び方 <span class="en">Choosing the APIs</span></h2>
+    <h2>2. <span class="ja">APIの選び方</span> <span class="en">Choosing the APIs</span></h2>
     <table class="apis">
-      <thead><tr><th>API</th><th>何に使うか・なぜ <span class="en">What for, and why</span></th></tr></thead>
+      <thead><tr><th>API</th><th><span class="ja">何に使うか・なぜ</span> <span class="en">What for, and why</span></th></tr></thead>
       <tbody>
-        <tr><td>Azure OpenAI</td><td>ESの添削、模擬面接、CVの読み込み、毎日のニュース選び。JSONスキーマで答えの形を固定し、引用が本文にあるかをサーバーで確認します。<span class="en">Entry-sheet review, mock interviews, CV import and the daily news digest. A JSON schema fixes the shape of every answer, and the server checks that quoted passages really exist in the text.</span></td></tr>
-        <tr><td>Entra External ID</td><td>アカウント（メールとパスワード）。パスワードを自分で保存しないため。削除は30日間の猶予つき。<span class="en">Accounts (email and password) without storing passwords myself. Account deletion with a 30-day grace period.</span></td></tr>
-        <tr><td>APNs</td><td>締切の通知。有料の通知サービスを使わず、Appleに直接（HTTP/2とES256のトークン）。<span class="en">Deadline notifications, sent straight to Apple (HTTP/2 with an ES256 token) instead of a paid push service.</span></td></tr>
-        <tr><td>gBizINFO（経済産業省）</td><td>応募先の公式データ：くるみん・えるぼし・ユースエールなどの国の認定と、残業時間・平均勤続年数・女性管理職・男性の育休。学生が企業を選ぶ判断材料になります。<span class="en">Official company data: government labels (Kurumin, Eruboshi, Youth Yell…) and workplace figures (overtime, tenure, women managers, paternity leave), so students can judge an employer.</span></td></tr>
-        <tr><td>国土地理院 + Open-Meteo</td><td>面接会場（なければ本社、自宅）の住所を位置に変換し、当日の天気を表示。面接1時間前の通知に「傘を忘れずに」。<span class="en">The interview venue (else the head office, else home) is turned into coordinates for that day's forecast; the reminder an hour before adds “take an umbrella”.</span></td></tr>
-        <tr><td>holidays-jp · zipcloud</td><td>カレンダーの祝日と、郵便番号から住所の自動入力（履歴書）。<span class="en">Public holidays in the calendar, and the address filled in from the postal code (résumé).</span></td></tr>
-        <tr><td>RSS</td><td>NHK・JETRO・Japan Times。AIが毎日5件（NHK 2・JETRO 2・Japan Times 1）を選び、3言語で要約。制度の変更は厚生労働省の新着情報へのリンクで。<span class="en">NHK, JETRO and The Japan Times; the AI picks 5 items a day (2 NHK, 2 JETRO, 1 Japan Times) and summarises them in three languages. Rule changes link to the Ministry of Labour's announcements page.</span></td></tr>
+        <tr><td>Azure OpenAI</td><td><span class="ja">ESの添削、模擬面接、CVの読み込み、毎日のニュース選び。JSONスキーマで答えの形を固定し、引用が本文にあるかをサーバーで確認します。</span><span class="en">Entry-sheet review, mock interviews, CV import and the daily news digest. A JSON schema fixes the shape of every answer, and the server checks that quoted passages really exist in the text.</span></td></tr>
+        <tr><td>Entra External ID</td><td><span class="ja">アカウント（メールとパスワード）。パスワードを自分で保存しないため。削除は30日間の猶予つき。</span><span class="en">Accounts (email and password) without storing passwords myself. Account deletion with a 30-day grace period.</span></td></tr>
+        <tr><td>APNs</td><td><span class="ja">締切の通知。有料の通知サービスを使わず、Appleに直接（HTTP/2とES256のトークン）。</span><span class="en">Deadline notifications, sent straight to Apple (HTTP/2 with an ES256 token) instead of a paid push service.</span></td></tr>
+        <tr><td><span class="ja">gBizINFO（経済産業省）</span><span class="en">gBizINFO (METI)</span></td><td><span class="ja">応募先の公式データ：くるみん・えるぼし・ユースエールなどの国の認定と、残業時間・平均勤続年数・女性管理職・男性の育休。学生が企業を選ぶ判断材料になります。</span><span class="en">Official company data: government labels (Kurumin, Eruboshi, Youth Yell…) and workplace figures (overtime, tenure, women managers, paternity leave), so students can judge an employer.</span></td></tr>
+        <tr><td><span class="ja">国土地理院</span><span class="en">GSI Japan</span> + Open-Meteo</td><td><span class="ja">面接会場（なければ本社、自宅）の住所を位置に変換し、当日の天気を表示。面接1時間前の通知に「傘を忘れずに」。</span><span class="en">The interview venue (else the head office, else home) is turned into coordinates for that day's forecast; the reminder an hour before adds “take an umbrella”.</span></td></tr>
+        <tr><td>holidays-jp · zipcloud</td><td><span class="ja">カレンダーの祝日と、郵便番号から住所の自動入力（履歴書）。</span><span class="en">Public holidays in the calendar, and the address filled in from the postal code (résumé).</span></td></tr>
+        <tr><td>RSS</td><td><span class="ja">NHK・JETRO・Japan Times。AIが毎日5件（NHK 2・JETRO 2・Japan Times 1）を選び、3言語で要約。制度の変更は厚生労働省の新着情報へのリンクで。</span><span class="en">NHK, JETRO and The Japan Times; the AI picks 5 items a day (2 NHK, 2 JETRO, 1 Japan Times) and summarises them in three languages. Rule changes link to the Ministry of Labour's announcements page.</span></td></tr>
       </tbody>
     </table>
   </section>
 
   <!-- 3. Design -->
   <section>
-    <h2>3. デザイン <span class="en">Design</span></h2>
-    <p>白・何段階かの青・ボルドーの3色。アイコンはすべて手描きのSVGで、絵文字は使いません。表示はいつも1つの言語だけ（日本語・英語・フランス語を地球儀で切り替え）。説明文は増やさず、画面を静かに保つことを優先しました。<br>
+    <h2>3. <span class="ja">デザイン</span> <span class="en">Design</span></h2>
+    <p><span class="ja">白・何段階かの青・ボルドーの3色。アイコンはすべて手描きのSVGで、絵文字は使いません。表示はいつも1つの言語だけ（日本語・英語・フランス語を地球儀で切り替え）。説明文は増やさず、画面を静かに保つことを優先しました。<br></span>
       <span class="en">White, several blues and a bordeaux accent. Every icon is a hand-drawn SVG, never an emoji. The interface always shows a single language (Japanese, English or French, switched with the globe), and explanatory text is kept to a minimum to keep screens calm.</span></p>
     <ul class="decisions">
-      <li><b>バインダーのインデックス</b> — タブは楕円形の頭をもつ仕切り。選んだタブは紙と一体になります。<span class="en"><b>Binder tabs</b> — tabs shaped like elliptical binder dividers; the selected one merges with the sheet.</span></li>
-      <li><b>カレンダーがホーム</b> — 面接・締切・予定・目標・メモを大きな月表示に。クリックでメモ、マウスを乗せると中身。<span class="en"><b>The calendar is the home page</b> — interviews, deadlines, events, goals and notes on a large month view; click to add a note, hover to preview.</span></li>
-      <li><b>チケット型の囲み</b> — 次の面接と目標は、日付の半券・ミシン目・切り落とした角。<span class="en"><b>Ticket cards</b> — the next interview and goal use a date stub, a perforated line and a cut corner.</span></li>
-      <li><b>波の背景</b> — イラストレーター「こた」のサイトで考えた細い同心円の線を、ここでも使いました。文字を読みやすくし、視線を下や横へ自然に流して、画面の一か所で止まらないようにするためです。Web・アプリ・起動画面・紹介動画で共通。<span class="en"><b>Wave background</b> — the thin concentric lines come from my site for the illustrator Kota. They make text easier to read and carry the eye down and to the sides, so it never gets stuck in one spot. Shared by the web app, the iOS app, the launch screen and the video.</span></li>
-      <li><b>Web・iPhone・iPad</b> — WebはPCとスマホに対応。iOSはSwiftUIで作り直し、iPadではカレンダーの横にその日の予定と目標を並べます。<span class="en"><b>Web, iPhone, iPad</b> — the web app adapts to desktop and phone; the iOS app was rebuilt natively in SwiftUI, and on iPad the day's plan and goals sit beside the calendar.</span></li>
+      <li><span class="ja"><b>バインダーのインデックス</b> — タブは楕円形の頭をもつ仕切り。選んだタブは紙と一体になります。</span><span class="en"><b>Binder tabs</b> — tabs shaped like elliptical binder dividers; the selected one merges with the sheet.</span></li>
+      <li><span class="ja"><b>カレンダーがホーム</b> — 面接・締切・予定・目標・メモを大きな月表示に。クリックでメモ、マウスを乗せると中身。</span><span class="en"><b>The calendar is the home page</b> — interviews, deadlines, events, goals and notes on a large month view; click to add a note, hover to preview.</span></li>
+      <li><span class="ja"><b>チケット型の囲み</b> — 次の面接と目標は、日付の半券・ミシン目・切り落とした角。</span><span class="en"><b>Ticket cards</b> — the next interview and goal use a date stub, a perforated line and a cut corner.</span></li>
+      <li><span class="ja"><b>波の背景</b> — イラストレーター「こた」のサイトで考えた細い同心円の線を、ここでも使いました。文字を読みやすくし、視線を下や横へ自然に流して、画面の一か所で止まらないようにするためです。Web・アプリ・起動画面・紹介動画で共通。</span><span class="en"><b>Wave background</b> — the thin concentric lines come from my site for the illustrator Kota. They make text easier to read and carry the eye down and to the sides, so it never gets stuck in one spot. Shared by the web app, the iOS app, the launch screen and the video.</span></li>
+      <li><span class="ja"><b>Web・iPhone・iPad</b> — WebはPCとスマホに対応。iOSはSwiftUIで作り直し、iPadではカレンダーの横にその日の予定と目標を並べます。</span><span class="en"><b>Web, iPhone, iPad</b> — the web app adapts to desktop and phone; the iOS app was rebuilt natively in SwiftUI, and on iPad the day's plan and goals sit beside the calendar.</span></li>
     </ul>
     <div class="galerie">
       <figure class="moitie">
         <img src="clean-work/ipad-accueil.jpg" width="1000" height="1333" alt="iPad home screen: tickets, calendar, and the day panel next to the goals">
-        <figcaption>iPad <span class="en">iPad layout</span></figcaption>
+        <figcaption><span class="ja">iPad</span> <span class="en">iPad layout</span></figcaption>
       </figure>
       <figure class="moitie">
         <img src="clean-work/web-candidatures.jpg" width="1280" height="860" alt="Applications board with columns from interested to offer, a search field and an applied filter">
-        <figcaption>応募のボード（検索・応募済み一覧）<span class="en">Applications board, with search and the list of applications awaiting a reply</span></figcaption>
+        <figcaption><span class="ja">応募のボード（検索・応募済み一覧）</span><span class="en">Applications board, with search and the list of applications awaiting a reply</span></figcaption>
       </figure>
     </div>
   </section>
 
   <!-- 4. Costs -->
   <section>
-    <h2>4. 費用をおさえる工夫 <span class="en">Keeping costs down</span></h2>
-    <p>変動する費用はAIだけです。それ以外は無料プランか、使った分だけの課金です。<br>
+    <h2>4. <span class="ja">費用をおさえる工夫</span> <span class="en">Keeping costs down</span></h2>
+    <p><span class="ja">変動する費用はAIだけです。それ以外は無料プランか、使った分だけの課金です。<br></span>
       <span class="en">The only cost that varies is the AI. Everything else runs on free plans or pay-per-use.</span></p>
     <div class="recu">
-      <p class="recu-tete"><strong>CLEAN WORK</strong>費用の明細 <span class="en">Cost receipt</span></p>
+      <p class="recu-tete"><span class="ja"><strong>CLEAN WORK</strong>費用の明細</span> <span class="en">Cost receipt</span></p>
       <ul>
-        <li><span class="poste">ホスティング・API<span class="en">Hosting + API · Static Web Apps, free plan</span></span><span class="prix">¥0</span></li>
-        <li><span class="poste">データベース<span class="en">Database · Cosmos DB serverless, pay-per-use</span></span><span class="prix">従量</span></li>
-        <li><span class="poste">プッシュ通知<span class="en">Push · straight to Apple (APNs), no paid service</span></span><span class="prix">¥0</span></li>
-        <li><span class="poste">面接1時間前の通知<span class="en">1-hour reminder · scheduled by the iPhone itself; a job every 15 min would exceed the free CI quota</span></span><span class="prix">¥0</span></li>
-        <li><span class="poste">毎日のニュース要約<span class="en">Daily news digest · gpt-5-mini</span></span><span class="prix">¥0.55<small>/日</small></span></li>
-        <li><span class="poste">ES添削・面接練習<span class="en">Entry-sheet review 10/day · 30/month — interviews 3/day · 20/month; failed calls not counted</span></span><span class="prix">上限内</span></li>
-        <li><span class="poste">キャッシュ<span class="en">Caching · files 1 year, API reads 60 s, open data hours to a day</span></span><span class="prix">−呼出</span></li>
-        <li><span class="poste">ログ<span class="en">Logs · Application Insights</span></span><span class="prix">0.1 GB<small>/日</small></span></li>
+        <li><span class="poste"><span class="ja">ホスティング・API</span><span class="en">Hosting + API · Static Web Apps, free plan</span></span><span class="prix">¥0</span></li>
+        <li><span class="poste"><span class="ja">データベース</span><span class="en">Database · Cosmos DB serverless, pay-per-use</span></span><span class="prix"><span class="ja">従量</span><span class="en">per use</span></span></li>
+        <li><span class="poste"><span class="ja">プッシュ通知</span><span class="en">Push · straight to Apple (APNs), no paid service</span></span><span class="prix">¥0</span></li>
+        <li><span class="poste"><span class="ja">面接1時間前の通知</span><span class="en">1-hour reminder · scheduled by the iPhone itself; a job every 15 min would exceed the free CI quota</span></span><span class="prix">¥0</span></li>
+        <li><span class="poste"><span class="ja">毎日のニュース要約</span><span class="en">Daily news digest · gpt-5-mini</span></span><span class="prix">¥0.55<small><span class="ja">/日</span><span class="en">/day</span></small></span></li>
+        <li><span class="poste"><span class="ja">ES添削・面接練習</span><span class="en">Entry-sheet review 10/day · 30/month — interviews 3/day · 20/month; failed calls not counted</span></span><span class="prix"><span class="ja">上限内</span><span class="en">capped</span></span></li>
+        <li><span class="poste"><span class="ja">キャッシュ</span><span class="en">Caching · files 1 year, API reads 60 s, open data hours to a day</span></span><span class="prix"><span class="ja">−呼出</span><span class="en">fewer calls</span></span></li>
+        <li><span class="poste"><span class="ja">ログ</span><span class="en">Logs · Application Insights</span></span><span class="prix">0.1 GB<small><span class="ja">/日</span><span class="en">/day</span></small></span></li>
       </ul>
-      <p class="recu-total"><span>固定費 <span class="en">Fixed costs</span></span><strong>¥0</strong></p>
-      <p class="recu-total ia"><span>AIの上限 <span class="en">AI cap, per month</span></span><strong>¥3,000</strong></p>
-      <p class="tampon" aria-hidden="true">自動停止<br><small>AUTO STOP</small></p>
-      <p class="recu-pied">毎週月曜の朝、費用メールが届きます<br><span class="en">A cost e-mail arrives every Monday morning</span></p>
+      <p class="recu-total"><span><span class="ja">固定費</span> <span class="en">Fixed costs</span></span><strong>¥0</strong></p>
+      <p class="recu-total ia"><span><span class="ja">AIの上限</span> <span class="en">AI cap, per month</span></span><strong>¥3,000</strong></p>
+      <p class="tampon" aria-hidden="true"><span class="ja">自動停止</span><span class="en">AUTO STOP</span></p>
+      <p class="recu-pied"><span class="ja">毎週月曜の朝、費用メールが届きます<br></span><span class="en">A cost e-mail arrives every Monday morning</span></p>
     </div>
   </section>
 
   <!-- 5. Tests -->
   <section>
-    <h2>5. テスト <span class="en">Tests</span></h2>
-    <p><code>main</code>にプッシュすると、APIとWebのテスト → デプロイ → 本番サイトの確認が自動で走ります。本番は2時間ごとにも確認し、失敗するとメールが届きます。<br>
+    <h2>5. <span class="ja">テスト</span> <span class="en">Tests</span></h2>
+    <p><span class="ja"><code>main</code>にプッシュすると、APIとWebのテスト → デプロイ → 本番サイトの確認が自動で走ります。本番は2時間ごとにも確認し、失敗するとメールが届きます。<br></span>
       <span class="en">A push to <code>main</code> runs the API and web tests → deploy → a smoke test of the live site. The live site is also checked every 2 hours, with an e-mail on failure.</span></p>
     <table class="tests">
-      <thead><tr><th>分類 <span class="en">Area</span></th><th>数 <span class="en">Count</span></th><th>例 <span class="en">Examples</span></th></tr></thead>
+      <thead><tr><th><span class="ja">分類</span> <span class="en">Area</span></th><th><span class="ja">数</span> <span class="en">Count</span></th><th><span class="ja">例</span> <span class="en">Examples</span></th></tr></thead>
       <tbody>
-        <tr><td>API</td><td>253</td><td><span class="en">users can't read each other's data, AI limits and budget, quotes checked against the text, reminders sent once a day even if the job reruns, account deletion, open-data parsing, beta sign-up anti-spam, a full user journey</span></td></tr>
-        <tr><td>Web</td><td>159</td><td><span class="en">every screen in one language at a time, calendar and quick notes, application board, profile and CV import, holidays and weather, sign-in errors, no blank page after a deploy</span></td></tr>
-        <tr><td>iOS</td><td>91</td><td><span class="en">reminders (the day before, the same day, one hour before an interview with weather advice), push registration, API client, profile, CV import, agenda</span></td></tr>
+        <tr><td>API</td><td>253</td><td><span class="ja">他のユーザーのデータは読めない、AIの回数制限と予算、引用と原文の照合、再実行しても通知は1日1回、アカウント削除、オープンデータの読み込み、ベータ登録のスパム対策、利用の流れ全体</span><span class="en">users can't read each other's data, AI limits and budget, quotes checked against the text, reminders sent once a day even if the job reruns, account deletion, open-data parsing, beta sign-up anti-spam, a full user journey</span></td></tr>
+        <tr><td>Web</td><td>159</td><td><span class="ja">どの画面も一度に一つの言語、カレンダーとメモ、応募ボード、プロフィールと履歴書の読み込み、祝日と天気、ログインエラー、デプロイ後に画面が真っ白にならないこと</span><span class="en">every screen in one language at a time, calendar and quick notes, application board, profile and CV import, holidays and weather, sign-in errors, no blank page after a deploy</span></td></tr>
+        <tr><td>iOS</td><td>91</td><td><span class="ja">通知（前日、当日、天気のアドバイスつきで面接1時間前）、プッシュ通知の登録、APIクライアント、プロフィール、履歴書の読み込み、予定</span><span class="en">reminders (the day before, the same day, one hour before an interview with weather advice), push registration, API client, profile, CV import, agenda</span></td></tr>
       </tbody>
     </table>
-    <p class="note">AIはテストでは偽物に置き換え、本物のAIは手で確認します（CVの読み込みなど）。画面の見た目と実機での通しテストは、確認リストを作って手作業で行っています。<br>
+    <p class="note"><span class="ja">AIはテストでは偽物に置き換え、本物のAIは手で確認します（CVの読み込みなど）。画面の見た目と実機での通しテストは、確認リストを作って手作業で行っています。<br></span>
       <span class="en">The AI is replaced by a fake in tests and checked by hand for real (CV import, for example). Visual rendering and end-to-end checks on real devices follow a written manual checklist.</span></p>
   </section>
 
   <!-- 6. Beta -->
   <section>
-    <h2>6. iPhoneアプリのβテスト <span class="en">The iPhone beta</span></h2>
+    <h2>6. <span class="ja">iPhoneアプリのβテスト</span> <span class="en">The iPhone beta</span></h2>
     <ol class="rosen">
-      <li><span class="eki">申し込み<small>Sign up</small></span>
-        <p>サイトのどのページの下にもリンク。Appleアカウントのメールと端末を送るだけ（アカウント不要）。<span class="en">A link at the bottom of every page; send your Apple Account e-mail and device, no account needed.</span></p></li>
-      <li><span class="eki">受け取り<small>Collect</small></span>
-        <p>毎朝9時、新しい申し込みがGitHubのissueにまとまり、メールで届きます。<span class="en">Every morning at 9, new requests are listed in a GitHub issue that arrives by e-mail.</span></p></li>
-      <li><span class="eki">招待<small>Invite</small></span>
-        <p>App Store Connectの外部テスターに追加すると、AppleがTestFlightの招待を送ります。<span class="en">Adding them as external testers in App Store Connect makes Apple send the TestFlight invitation.</span></p></li>
-      <li><span class="eki">感想<small>Feedback</small></span>
-        <p>アプリでスクリーンショットを撮り、TestFlightから送信。<span class="en">Testers take a screenshot in the app and send it through TestFlight.</span></p></li>
+      <li><span class="eki"><span class="ja">申し込み</span><span class="en">Sign up</span></span>
+        <p><span class="ja">サイトのどのページの下にもリンク。Appleアカウントのメールと端末を送るだけ（アカウント不要）。</span><span class="en">A link at the bottom of every page; send your Apple Account e-mail and device, no account needed.</span></p></li>
+      <li><span class="eki"><span class="ja">受け取り</span><span class="en">Collect</span></span>
+        <p><span class="ja">毎朝9時、新しい申し込みがGitHubのissueにまとまり、メールで届きます。</span><span class="en">Every morning at 9, new requests are listed in a GitHub issue that arrives by e-mail.</span></p></li>
+      <li><span class="eki"><span class="ja">招待</span><span class="en">Invite</span></span>
+        <p><span class="ja">App Store Connectの外部テスターに追加すると、AppleがTestFlightの招待を送ります。</span><span class="en">Adding them as external testers in App Store Connect makes Apple send the TestFlight invitation.</span></p></li>
+      <li><span class="eki"><span class="ja">感想</span><span class="en">Feedback</span></span>
+        <p><span class="ja">アプリでスクリーンショットを撮り、TestFlightから送信。</span><span class="en">Testers take a screenshot in the app and send it through TestFlight.</span></p></li>
     </ol>
-    <p class="note">申し込みフォームは同意のチェックが必須、同じメールは1回だけ、1つの接続から1日5回まで、ロボット用の見えない入力欄つき。メールは180日後に自動で削除されます。<br>
+    <p class="note"><span class="ja">申し込みフォームは同意のチェックが必須、同じメールは1回だけ、1つの接続から1日5回まで、ロボット用の見えない入力欄つき。メールは180日後に自動で削除されます。<br></span>
       <span class="en">The form requires consent, keeps one request per address, allows 5 a day per connection and has an invisible field that catches bots. Addresses are deleted automatically after 180 days.</span></p>
   </section>
 
 
   <footer class="pied">
-    <a href="./">← ポートフォリオに戻る / Back to portfolio</a>
+    <a href="./">← <span class="ja">ポートフォリオに戻る</span><span class="en"> Back to portfolio</span></a>
   </footer>
 
   <button type="button" class="chat-bouton" id="ask-ai">
     <img src="robot.png" alt="">
-    <span><strong>AIに質問</strong><br>Ask AI</span>
+    <span class="ja">AIに質問</span><span class="en">Ask my AI</span>
   </button>
 
   <script src="chat.js" defer></script>

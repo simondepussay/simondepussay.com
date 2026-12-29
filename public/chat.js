@@ -1,4 +1,4 @@
-// Bulle del'agent IA
+// Bulle de l'agent IA
 (() => {
   const history = [];
 
@@ -11,16 +11,14 @@
     <header class="chat-entete">
       <img class="chat-avatar" src="robot.png" alt="">
       <div>
-        <strong>シモンのAIアシスタント</strong>
-        <span class="en">Simon's AI assistant</span>
+        <strong><span class="ja">シモンのAIアシスタント</span> <span class="en">Simon's AI assistant</span></strong>
       </div>
       <button type="button" class="chat-fermer" aria-label="閉じる / Close">×</button>
     </header>
     <div class="chat-messages" aria-live="polite"></div>
     <form class="chat-formulaire">
-      <input type="text" maxlength="500" required
-             placeholder="質問してください / Ask me anything about Simon">
-      <button type="submit">送信<br><span>Send</span></button>
+      <input type="text" maxlength="500" required>
+      <button type="submit"><span class="ja">送信</span> <span class="en">Send</span></button>
     </form>`;
 
   document.body.append(panel);
@@ -39,9 +37,26 @@
     return bubble;
   }
 
-  addMessage('assistant',
-    'こんにちは！シモンについて何でも聞いてください。勉強、経験、プロジェクトなど。\n' +
-    "Hi! Ask me anything about Simon: his studies, experience or projects.");
+  // Textes dans la langue choisie en haut de la page
+  const T = {
+    ja: {
+      bonjour: 'こんにちは！シモンについて何でも聞いてください。勉強、経験、プロジェクトなど。',
+      champ: '質問してください',
+      trop: '質問が多すぎます。少し時間をおいてください。',
+      erreur: 'エラーが発生しました。もう一度お試しください。',
+    },
+    en: {
+      bonjour: 'Hi! Ask me anything about Simon: his studies, experience or projects.',
+      champ: 'Ask me anything about Simon',
+      trop: 'Too many questions, please try again later.',
+      erreur: 'Something went wrong, please try again.',
+    },
+  };
+  const t = () => T[document.documentElement.dataset.lang] || T.ja;
+  const accueil = addMessage('assistant', '');
+  const traduire = () => { accueil.textContent = t().bonjour; input.placeholder = t().champ; input.setAttribute('aria-label', t().champ); };
+  traduire();
+  document.addEventListener('langue', traduire);
 
   // Le bouton disparaît quand le chat est ouvert, et revient à la fermeture
   button.addEventListener('click', () => {
@@ -74,7 +89,7 @@
       });
       const data = await res.json();
       if (res.status === 429) {
-        waiting.textContent = '質問が多すぎます。少し時間をおいてください。\nToo many questions, please try again later.';
+        waiting.textContent = t().trop;
         history.pop();
       } else if (!res.ok || !data.reply) {
         throw new Error(data.error);
@@ -83,7 +98,7 @@
         history.push({ role: 'assistant', content: data.reply });
       }
     } catch {
-      waiting.textContent = 'エラーが発生しました。もう一度お試しください。\nSomething went wrong, please try again.';
+      waiting.textContent = t().erreur;
       history.pop();
     }
     waiting.classList.remove('chat-attente');
