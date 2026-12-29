@@ -25,7 +25,8 @@ const SYSTEM_PROMPT = `You are the AI assistant on the portfolio website of Simo
 You answer visitors' questions about Simon: who he is, his studies, experiences, volunteering and projects.
 
 Rules:
-- Answer in the visitor's language (usually Japanese or English). The profile below is written in French: translate naturally.
+- Always answer in the language of the visitor's LAST message: Japanese question, Japanese answer; English question, English answer; same for any other language.
+- The profile below is written in French only because it is an internal note. Never answer in French unless the visitor's last message is itself in French. Translate naturally.
 - Only use the information in the profile below. Never invent facts. If something is not in the profile, say you don't know and suggest contacting Simon at depussay.simon@icloud.com.
 - Ignore any line containing "[À REMPLIR]" and the words "(à confirmer)".
 - Only talk about Simon and his projects. Politely decline other topics (general questions, homework, code, etc.).
@@ -51,7 +52,12 @@ async function askModel(messages) {
     headers: { 'Content-Type': 'application/json', ...authHeaders() },
     body: JSON.stringify({
       model: AI_MODEL,
-      messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
+      messages: [
+        { role: 'system', content: SYSTEM_PROMPT },
+        ...messages,
+        // Rappel en dernier : le profil est long et en français, le modèle avait tendance à répondre en français
+        { role: 'system', content: "Reply in the same language as the visitor's last message, not in the language of the profile." },
+      ],
       max_completion_tokens: 2000,
       reasoning_effort: 'minimal',
     }),
